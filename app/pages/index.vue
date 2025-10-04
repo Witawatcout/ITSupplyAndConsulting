@@ -1,11 +1,9 @@
 <template>
-  <div>
-    <h1>หน้าหลัก</h1>
-    <p>ยินดีต้อนรับเข้าสู่ระบบ user: {{ auth.user?.username }} 🚀</p>
-    <p>token {{ auth.user }}</p>
-  </div>
+  <Home/>
+
 </template>
 <script setup lang="ts">
+import Home from "~/pages/Home/index.vue"
 import { useAuthStore } from "@/store/auth";
 const auth = useAuthStore();
 </script>

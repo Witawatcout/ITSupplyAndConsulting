@@ -3,7 +3,7 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
   devtools: { enabled: true },
-  css: ['~/assets/css/main.css'],
+  css: ["~/assets/css/main.css"],
   vite: {
     plugins: [tailwindcss()],
   },
@@ -26,10 +26,17 @@ export default defineNuxtConfig({
       apiBase: process.env.API_BASE || "http://localhost:3000",
     },
   },
+
+  ui: {
+    colorMode: false,
+  },
+
   modules: [
     "@nuxt/image",
     "@nuxt/ui",
     "@pinia/nuxt",
     "pinia-plugin-persistedstate/nuxt",
+    "@nuxt/fonts",
+    "nuxt-icon",
   ],
 });

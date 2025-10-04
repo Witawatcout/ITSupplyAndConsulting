@@ -1,6 +1,9 @@
 <template>
     <div>
         About
+            <div @click="navigateTo('/products')">
+      test
+    </div>
     </div>
 </template>
 
