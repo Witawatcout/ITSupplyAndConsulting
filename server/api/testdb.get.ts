@@ -3,7 +3,7 @@ import { query } from "../utils/db"; // 👈 ใช้ alias ที่ตั้�
 export default defineEventHandler(async () => {
   try {
     const rows = await query(
-      "SELECT id, username, password FROM users LIMIT 1"
+      "SELECT  username FROM users LIMIT 1"
     );
     return rows;
   } catch (err: any) {
