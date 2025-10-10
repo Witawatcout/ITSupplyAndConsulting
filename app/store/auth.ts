@@ -25,7 +25,6 @@ export const useAuthStore = defineStore(
         body: { username, password },
       });
 
-      console.log(res);
 
       user.value = { username: res.user.username, email: res.user.email, role: res.user.role };
       token.value = res.user.token;

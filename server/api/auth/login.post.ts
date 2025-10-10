@@ -10,7 +10,7 @@ export default defineEventHandler(async (event) => {
   }
 
   const users = await query<any>(
-    "SELECT * FROM users WHERE username = ? LIMIT 1",
+    "SELECT * FROM users WHERE email = ? LIMIT 1",
     [body.username]
   );
 
