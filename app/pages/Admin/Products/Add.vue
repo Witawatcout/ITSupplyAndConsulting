@@ -89,15 +89,6 @@
               placeholder="/uploads/pdf/file.pdf"
             />
           </div>
-          <div>
-            <label class="form-label">รูปหลัก (URL)</label>
-            <input
-              v-model="form.image_url"
-              type="text"
-              class="form-input"
-              placeholder="/uploads/product/main.jpg"
-            />
-          </div>
         </div>
 
         <!-- Attributes -->
@@ -131,36 +122,6 @@
             </button>
           </div>
         </div>
-
-        <!-- Images -->
-        <!-- <div class="bg-gray-50 p-4 rounded-lg border">
-          <div class="flex items-center justify-between mb-2">
-            <label class="font-medium text-gray-700">รูปภาพเพิ่มเติม</label>
-            <button type="button" class="btn-gray" @click="addImage">
-              + เพิ่ม
-            </button>
-          </div>
-
-          <div
-            v-for="(img, i) in form.images"
-            :key="i"
-            class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-2"
-          >
-            <input
-              v-model="img.image_url"
-              class="form-input"
-              placeholder="/uploads/product/extra.jpg"
-            />
-            <button
-              type="button"
-              class="btn-red col-span-1 md:col-span-1"
-              @click="removeImage(i)"
-            >
-              ลบ
-            </button>
-          </div>
-        </div> -->
-
         <div class="space-y-4">
           <div class="space-y-3">
             <label class="form-label font-medium text-gray-700"
@@ -182,13 +143,21 @@
             <div
               v-for="(src, i) in previewUrls"
               :key="i"
-              class="relative group border rounded-lg overflow-hidden shadow-sm"
+              class="relative group border rounded-lg overflow-hidden shadow-sm bg-red-200"
             >
               <img
-                :src="src"
+                :src="src.localUrl"
                 alt="preview"
                 class="object-cover w-full h-40 transition-transform duration-200 group-hover:scale-105"
+                @click="()=>{src.path ? form.image_url = src.path:null }"
               />
+              <button
+                type="button"
+                class="absolute top-1 left-1 bg-green-500 rounded-full w-6 h-6 flex items-center justify-center opacity-80 hover:opacity-100"
+                v-if="src.path == form.image_url"
+              >
+                <Icon name="bitcoin-icons:check-filled" size="20" />
+              </button>
               <button
                 type="button"
                 @click="removeImage(i)"
@@ -204,8 +173,8 @@
         <div>
           <label class="form-label">Best Selling</label>
           <select v-model="form.best_selling" class="form-input w-60">
-            <option value=1>True</option>
-            <option value=0>False</option>
+            <option value="1">True</option>
+            <option value="0">False</option>
           </select>
         </div>
 
@@ -251,7 +220,7 @@ const brands = ref();
 const categories = ref();
 const uploading = ref(false);
 const files = ref<File[]>([]);
-const previewUrls = ref<string[]>([]);
+const previewUrls = ref<{ localUrl: string; path?: string }[]>([]);
 
 const form = ref({
   brand_id: "",
@@ -265,7 +234,7 @@ const form = ref({
   attributes: [] as { name: string; value: string }[],
   images: [] as { image_url: string }[], // ✅ ตรงกับ type
   status: "active",
-  best_selling:1
+  best_selling: 1,
 });
 
 onMounted(async () => {
@@ -323,14 +292,19 @@ async function onFileChange(e: Event) {
 
     if (res.success) {
       // ✅ แสดง preview (local)
-      const newPreviews = selected.map((f) => URL.createObjectURL(f));
+      const newPreviews = selected.map((f, i) => ({
+        localUrl: URL.createObjectURL(f),
+        path: res.urls?.[i],
+      }));
       previewUrls.value.push(...newPreviews);
 
       // ✅ เก็บ URL จริงจากเซิร์ฟเวอร์
-      const newImages = res.urls.map((url) => ({ image_url: url }));
-      form.value.images.push(...newImages);
+      if (res.urls[0]) {
+        const newImages = res.urls.map((url) => ({ image_url: url }));
+        form.value.images.push(...newImages);
 
-      console.log("✅ Uploaded:", newImages);
+        form.value.image_url = res.urls[0];
+      }
     }
   } catch (err) {
     console.error("❌ Upload failed:", err);
@@ -341,6 +315,7 @@ async function onFileChange(e: Event) {
 /** ลบรูปภาพ */
 async function removeImage(index: number) {
   const image = form.value.images[index];
+  if (!image) return;
   const imageUrl = typeof image === "string" ? image : image.image_url;
 
   // ถ้ามี URL จริง (ไฟล์ที่อัปโหลดแล้ว)
@@ -355,6 +330,9 @@ async function removeImage(index: number) {
   // ✅ ลบออกจาก state/UI
   previewUrls.value.splice(index, 1);
   form.value.images.splice(index, 1);
+  if (previewUrls.value.length > 0 && previewUrls.value[0]?.path) {
+    form.value.image_url = previewUrls.value[0].path;
+  }
 }
 </script>
 
