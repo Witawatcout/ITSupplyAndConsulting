@@ -1,20 +1,23 @@
 import { useAuthStore } from "@/store/auth";
 
-const publicPages = ['/', '/login','/products','/about']
-
 export default defineNuxtRouteMiddleware((to) => {
-  const auth = useAuthStore()
+  const auth = useAuthStore();
 
-  if (publicPages.includes(to.path)) {
-    return
-  }
+  // ✅ หน้า public ทั้งหมด
+  const publicPages = ["/", "/login", "/about"];
+  const publicPrefixes = ["/products"]; // ✅ อนุญาตทุกหน้าใต้ products
 
-  if (!auth.token) {
-    return navigateTo("/login")
-  }
+  // ✅ ถ้าอยู่ใน publicPages → ผ่าน
+  if (publicPages.includes(to.path)) return;
 
-  // ✅ ถ้า path เริ่มด้วย /admin → ต้อง role = admin
+  // ✅ ถ้า path เริ่มต้นด้วย publicPrefixes → ผ่าน
+  if (publicPrefixes.some(prefix => to.path.startsWith(prefix))) return;
+
+  // ❌ ไม่มี token → เตะไป login
+  if (!auth.token) return navigateTo("/login");
+
+  // ✅ เฉพาะ admin route เท่านั้นที่ต้องตรวจ role
   if (to.path.startsWith("/admin") && auth.user?.role !== "admin") {
-    return navigateTo("/") // หรือ navigateTo("/403")
+    return navigateTo("/"); // หรือ "/403"
   }
-})
+});

@@ -1,14 +1,11 @@
 <script setup lang="ts">
 import { useAuthStore } from "@/store/auth";
 import type { NavigationMenuItem } from "@nuxt/ui";
-
 const auth = useAuthStore();
 const route = useRoute();
 
-// เก็บ state ของเมนู active
-const underlineActive:any = ref(route.path);
+const underlineActive = ref(route.path);
 
-// เมนู
 const items = computed<NavigationMenuItem[]>(() => {
   const menu: NavigationMenuItem[] = [
     { label: "Home", to: "/" },
@@ -28,18 +25,20 @@ const items = computed<NavigationMenuItem[]>(() => {
   return menu;
 });
 
-// ฟังก์ชันคลิก
+function isActive(itemTo: string) {
+  // 🏠 Home ต้องตรงเป๊ะ
+  if (itemTo === "/") {
+    return route.path === "/";
+  }
+  // 🧭 อื่น ๆ เช็คว่า path เริ่มต้นด้วย itemTo (เช่น /products/... → /products)
+  return route.path === itemTo || route.path.startsWith(`${itemTo}/`);
+}
+
 const action = (item: NavigationMenuItem, e?: Event) => {
   if (item.onSelect) item.onSelect(e as Event);
   underlineActive.value = item.to || "";
   if (item.to) navigateTo(item.to);
 };
-
-// อัปเดตอัตโนมัติเมื่อ route เปลี่ยน
-watch(
-  () => route.path,
-  (newPath) => (underlineActive.value = newPath)
-);
 </script>
 
 <template>
@@ -48,7 +47,6 @@ watch(
       <div class="text-mred font-bold text-2xl">IT Supply And Consulting</div>
     </template>
 
-    <!-- Desktop -->
     <template #right>
       <div class="gap-10 hidden lg:flex relative">
         <div
@@ -57,17 +55,17 @@ watch(
           @click="action(item, $event)"
           class="relative cursor-pointer pb-1"
         >
-          <span class=" font-medium">{{ item.label }}</span>
-          <!-- underline -->
+          <span class="font-medium">{{ item.label }}</span>
+
+          <!-- ✅ ใช้ฟังก์ชันเช็ค active -->
           <span
             class="absolute left-0 -bottom-0.5 h-[2px] bg-mredsub transition-all duration-300"
-            :class="underlineActive === item.to ? 'w-full' : 'w-0'"
+            :class="isActive(item.to) ? 'w-full' : 'w-0'"
           />
         </div>
       </div>
     </template>
 
-    <!-- Mobile -->
     <template #body>
       <UNavigationMenu :items="items" orientation="vertical" class="-mx-2.5" />
     </template>

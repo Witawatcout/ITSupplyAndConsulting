@@ -13,7 +13,7 @@ interface ProductBody {
   attributes?: { name: string; value: string }[];
   images?: { image_url: string }[];
   status: string;
-  best_selling?:number;
+  best_selling?: number;
 }
 
 export default defineEventHandler(async (event) => {
@@ -27,9 +27,24 @@ export default defineEventHandler(async (event) => {
   }
   const body = await readBody<ProductBody>(event);
 
+  let slug = body.name
+    .toLowerCase()
+    .replace(/\s+/g, "-")
+    .replace(/[^a-z0-9-]/g, "");
+
+  // 🔍 ตรวจว่ามี slug นี้อยู่แล้วหรือยัง
+  const exists = await query(`SELECT id FROM products WHERE slug = ?`, [
+    slug,
+  ]);
+
+  if (exists.length > 0) {
+    // ถ้ามีอยู่แล้ว ให้เพิ่ม suffix ให้ไม่ซ้ำ
+    slug = `${slug}-${Date.now()}`; // เช่น dell-poweredge-r260-1728793200000
+  }
+
   const insertProduct = await query(
-    `INSERT INTO products (brand_id, category_id, name, part_number, price, image_url, datasheet_url, description,status,best_selling)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?,?,?)`,
+    `INSERT INTO products (brand_id, category_id, name, part_number, price, image_url, datasheet_url, description,status,best_selling,slug)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?,?,?,?)`,
     [
       body.brand_id,
       body.category_id,
@@ -41,8 +56,7 @@ export default defineEventHandler(async (event) => {
       body.description ?? null,
       body.status,
       body.best_selling,
-
-
+      slug,
     ]
   );
 

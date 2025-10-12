@@ -10,7 +10,7 @@ export default defineEventHandler(async (event) => {
   }
 
   const id = Number(event.context.params?.id);
-  const body = await readBody<{ name?: string; brand_id?: number;  slug?: string }>(event);
+  const body = await readBody<{ name?: string; slug?: string }>(event);
   if (!body.name) {
     throw createError({ statusCode: 400, statusMessage: "Name is required" });
   }
@@ -21,8 +21,8 @@ export default defineEventHandler(async (event) => {
     .replace(/[^a-z0-9-_]/g, "");
 
   await query(
-    `UPDATE categories SET name=?, slug=?,brand_id=?, updated_at=NOW() WHERE id=?`,
-    [body.name, slug,body.brand_id, id]
+    `UPDATE categories SET name=?, slug=?, updated_at=NOW() WHERE id=?`,
+    [body.name, slug, id]
   );
 
   return { success: true };

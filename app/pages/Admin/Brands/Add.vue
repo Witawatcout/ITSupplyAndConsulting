@@ -8,11 +8,11 @@
       <!-- ✅ ฟอร์มเพิ่มแบรนด์ -->
       <form @submit.prevent="submitBrand" class="space-y-8">
         <div>
-          <label class="form-label text-black">ชื่อแบรนด์</label>
+          <label class="block mb-1 font-medium text-gray-700l text-black">ชื่อแบรนด์</label>
           <input
             v-model="form.name"
             type="text"
-            class="form-input"
+            class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-300"
             placeholder="เช่น Dell, HP, Lenovo"
             required
           />
@@ -20,7 +20,7 @@
 
         <div class="space-y-4">
           <div class="space-y-3">
-            <label class="form-label font-medium text-gray-700"
+            <label class="block mb-1 font-medium text-gray-700l font-medium text-gray-700"
               >อัปโหลดโลโก้แบรนด์</label
             >
             <UInput type="file" accept="image/*" @change="onFileChange" />
@@ -42,7 +42,7 @@
         <div class="pt-6">
           <button
             type="submit"
-            class="btn-green w-full py-3 text-lg font-semibold"
+            class="bg-green-500 text-white hover:bg-green-600 rounded-md w-full py-3 text-lg font-semibold"
             :disabled="loading"
           >
             {{ loading ? "⏳ กำลังบันทึก..." : "✅ เพิ่มแบรนด์" }}

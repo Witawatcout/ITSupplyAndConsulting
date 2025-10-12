@@ -1,19 +1,22 @@
-import { query } from "~~/server/utils/db"
+import { query } from "~~/server/utils/db";
 
 export default defineEventHandler(async (event) => {
-  const user = await requireAuth(event)
+  const user = await requireAuth(event);
   if (user.role !== "admin") {
-    throw createError({ statusCode: 403, statusMessage: "Forbidden: Admin only" })
+    throw createError({ statusCode: 403, statusMessage: "Forbidden: Admin only" });
   }
 
-  const body = await readBody<{ brand_id: number; name: string; slug?: string }>(event)
+  // ✅ ไม่ต้องรับ brand_id แล้ว
+  const body = await readBody<{ name: string; slug?: string }>(event);
 
-  const slug = body.slug || body.name.toLowerCase().replace(/\s+/g, "-")
+  // ✅ generate slug อัตโนมัติ
+  const slug = body.slug || body.name.toLowerCase().replace(/\s+/g, "-");
 
+  // ✅ insert เฉพาะ name, slug
   const result = await query(
-    `INSERT INTO categories (brand_id, name, slug) VALUES (?, ?, ?)`,
-    [body.brand_id, body.name, slug]
-  )
+    `INSERT INTO categories (name, slug) VALUES (?, ?)`,
+    [body.name, slug]
+  );
 
-  return { success: true, id: (result as any).insertId }
-})
+  return { success: true, id: (result as any).insertId };
+});

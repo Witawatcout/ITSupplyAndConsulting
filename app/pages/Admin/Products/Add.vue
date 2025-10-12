@@ -10,47 +10,67 @@
         <!-- Brand & Category -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
-            <label class="form-label text-black">แบรนด์</label>
-            <select v-model="form.brand_id" class="form-input">
+            <label class="block mb-1 font-medium text-gray-700l text-black">แบรนด์</label>
+            <select v-model="form.brand_id" class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-300">
               <option disabled value="">-- เลือกแบรนด์ --</option>
               <option v-for="b in brands?.brands" :key="b.id" :value="b.id">
                 {{ b.name }}
               </option>
             </select>
           </div>
-          <div>
-            <label class="form-label">หมวดหมู่</label>
-            <select v-model="form.category_id" class="form-input">
-              <option disabled value="">-- เลือกหมวดหมู่ --</option>
-              <option
-                v-for="c in categories?.categories"
-                :key="c.id"
-                :value="c.id"
-              >
-                {{ c.name }}
-              </option>
-            </select>
+          <div class="flex flex-col w-full">
+            <label class="w-full mb-1 font-medium text-gray-700"
+              >หมวดหมู่</label
+            >
+            <div class="flex gap-3 justify-center items-center">
+              <select v-model="form.category_id" class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-300">
+                <option disabled value="">-- เลือกหมวดหมู่ --</option>
+                <option
+                  v-for="c in categories?.categories"
+                  :key="c.id"
+                  :value="c.id"
+                >
+                  {{ c.name }}
+                </option>
+              </select>
+              <div>
+                <UModal
+                  title="เพิ่มหมวดหมู่"
+                  :close="{
+                    color: 'primary',
+                    variant: 'outline',
+                    class: 'rounded-full',
+                  }"
+                >
+                  <UButton label="เพิ่ม" color="primary" variant="subtle" />
+
+                  <template #body>
+                    <AddCategories />
+                  </template>
+                </UModal>
+              </div>
+            </div>
           </div>
         </div>
 
         <!-- Name & Part -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
-            <label class="form-label">ชื่อสินค้า</label>
+            <label class="block mb-1 font-medium text-gray-700l">ชื่อสินค้า</label>
             <input
               v-model="form.name"
               type="text"
-              class="form-input"
+              class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-300"
               placeholder="เช่น Dell PowerEdge R740"
               required
             />
           </div>
           <div>
-            <label class="form-label">Part Number</label>
+            <label class="block mb-1 font-medium text-gray-700l">Part Number</label>
             <input
               v-model="form.part_number"
               type="text"
-              class="form-input"
+              class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-300"
               placeholder="Optional"
             />
           </div>
@@ -58,22 +78,22 @@
 
         <!-- Price -->
         <div>
-          <label class="form-label">ราคา</label>
+          <label class="block mb-1 font-medium text-gray-700l">ราคา</label>
           <input
             v-model.number="form.price"
             type="number"
-            class="form-input w-60"
+            class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-300 w-60"
             placeholder="เช่น 25000"
           />
         </div>
 
         <!-- Description -->
         <div>
-          <label class="form-label">รายละเอียด</label>
+          <label class="block mb-1 font-medium text-gray-700l">รายละเอียด</label>
           <textarea
             v-model="form.description"
             rows="4"
-            class="form-input"
+            class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-300"
             placeholder="รายละเอียดสินค้า..."
           ></textarea>
         </div>
@@ -81,11 +101,11 @@
         <!-- Datasheet -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
-            <label class="form-label">Datasheet URL</label>
+            <label class="block mb-1 font-medium text-gray-700l">Datasheet URL</label>
             <input
               v-model="form.datasheet_url"
               type="text"
-              class="form-input"
+              class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-300"
               placeholder="/uploads/pdf/file.pdf"
             />
           </div>
@@ -97,7 +117,7 @@
             <label class="font-medium text-gray-700"
               >คุณสมบัติสินค้า (Attributes)</label
             >
-            <button type="button" class="btn-gray" @click="addAttribute">
+            <button type="button" class="bg-gray-100 text-gray-700 hover:bg-gray-200 px-3 py-1 rounded-md text-sm" @click="addAttribute">
               + เพิ่ม
             </button>
           </div>
@@ -109,22 +129,22 @@
           >
             <input
               v-model="attr.name"
-              class="form-input"
+              class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-300"
               placeholder="ชื่อ เช่น CPU / RAM"
             />
             <input
               v-model="attr.value"
-              class="form-input"
+              class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-300"
               placeholder="ค่า เช่น i7 / 16GB"
             />
-            <button type="button" class="btn-red" @click="removeAttribute(i)">
+            <button type="button" class="bg-red-100 text-red-700 hover:bg-red-200 px-3 py-1 rounded-md text-sm" @click="removeAttribute(i)">
               ลบ
             </button>
           </div>
         </div>
         <div class="space-y-4">
           <div class="space-y-3">
-            <label class="form-label font-medium text-gray-700"
+            <label class="block mb-1 font-medium text-gray-700l font-medium text-gray-700"
               >อัปโหลดรูปภาพ</label
             >
             <UInput
@@ -149,7 +169,11 @@
                 :src="src.localUrl"
                 alt="preview"
                 class="object-cover w-full h-40 transition-transform duration-200 group-hover:scale-105"
-                @click="()=>{src.path ? form.image_url = src.path:null }"
+                @click="
+                  () => {
+                    src.path ? (form.image_url = src.path) : null;
+                  }
+                "
               />
               <button
                 type="button"
@@ -171,8 +195,8 @@
 
         <!-- Best Selling -->
         <div>
-          <label class="form-label">Best Selling</label>
-          <select v-model="form.best_selling" class="form-input w-60">
+          <label class="block mb-1 font-medium text-gray-700l">Best Selling</label>
+          <select v-model="form.best_selling" class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-300 w-60">
             <option value="1">True</option>
             <option value="0">False</option>
           </select>
@@ -180,8 +204,8 @@
 
         <!-- Status -->
         <div>
-          <label class="form-label">สถานะ</label>
-          <select v-model="form.status" class="form-input w-60">
+          <label class="block mb-1 font-medium text-gray-700l">สถานะ</label>
+          <select v-model="form.status" class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-300 w-60">
             <option value="active">เปิดใช้งาน</option>
             <option value="inactive">ปิดใช้งาน</option>
           </select>
@@ -191,7 +215,7 @@
         <div class="pt-6">
           <button
             type="submit"
-            class="btn-green w-full py-3 text-lg font-semibold"
+            class="bg-green-500 text-white hover:bg-green-600 rounded-md w-full py-3 text-lg font-semibold"
           >
             ✅ บันทึกสินค้า
           </button>

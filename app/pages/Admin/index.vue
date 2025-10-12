@@ -15,7 +15,7 @@ const items = computed<NavigationMenuItem[]>(() => [
 
 ]);
 
-const underlineActive: any = ref(items.value[0]);
+const underlineActive: any = ref(items.value[1]);
 
 const action = (item: NavigationMenuItem, e?: Event) => {
   if (item.onSelect) item.onSelect(e as Event);
