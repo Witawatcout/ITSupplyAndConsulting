@@ -109,13 +109,14 @@
 <script setup lang="ts">
 import { ref, onMounted } from "vue";
 import { useAuthStore } from "@/store/auth";
+
 const { post, del,get } = useApi();
 const auth = useAuthStore();
 const loading = ref(false);
 const message = ref("");
 const search = ref("");
 const categories = ref<{ id: number; name: string; slug: string }[]>([]);
-
+  const emit = defineEmits(['onUpdate']);
 // ✅ form
 const form = ref({ name: "" });
 const editId = ref<number | null>(null);
@@ -155,6 +156,7 @@ async function handleSubmit() {
     form.value.name = "";
     editId.value = null;
     await fetchCategories();
+    emit("onUpdate")
   } catch (err: any) {
     console.error(err);
     message.value =
@@ -173,6 +175,8 @@ async function deleteCategory(id: number) {
       headers: { Authorization: `Bearer ${auth.token}` },
     });
     await fetchCategories();
+    emit("onUpdate")
+
   } catch (err) {
     console.error("❌ ลบไม่สำเร็จ:", err);
   }

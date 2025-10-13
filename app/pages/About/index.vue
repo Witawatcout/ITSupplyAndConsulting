@@ -1,16 +1,7 @@
 <template>
-    <div>
-        About
-            <div @click="navigateTo('/products')">
-      test
-    </div>
-    </div>
+  <div class=" flex justify-center items-center flex-1">About</div>
 </template>
 
-<script setup lang="ts">
+<script setup lang="ts"></script>
 
-</script>
-
-<style scoped>
-
-</style>
+<style scoped></style>

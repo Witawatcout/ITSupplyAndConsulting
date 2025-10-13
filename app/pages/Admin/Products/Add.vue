@@ -45,7 +45,7 @@
                   <UButton label="เพิ่ม" color="primary" variant="subtle" />
 
                   <template #body>
-                    <AddCategories />
+                    <AddCategories @on-update="updateCate" />
                   </template>
                 </UModal>
               </div>
@@ -82,7 +82,7 @@
           <input
             v-model.number="form.price"
             type="number"
-            class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-300 w-60"
+            class="border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-300 w-60"
             placeholder="เช่น 25000"
           />
         </div>
@@ -144,7 +144,7 @@
         </div>
         <div class="space-y-4">
           <div class="space-y-3">
-            <label class="block mb-1 font-medium text-gray-700l font-medium text-gray-700"
+            <label class="block mb-1 font-medium text-gray-700l  text-gray-700"
               >อัปโหลดรูปภาพ</label
             >
             <UInput
@@ -196,7 +196,7 @@
         <!-- Best Selling -->
         <div>
           <label class="block mb-1 font-medium text-gray-700l">Best Selling</label>
-          <select v-model="form.best_selling" class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-300 w-60">
+          <select v-model="form.best_selling" class="border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-300 w-60">
             <option value="1">True</option>
             <option value="0">False</option>
           </select>
@@ -205,7 +205,7 @@
         <!-- Status -->
         <div>
           <label class="block mb-1 font-medium text-gray-700l">สถานะ</label>
-          <select v-model="form.status" class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-300 w-60">
+          <select v-model="form.status" class=" border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-300 w-60">
             <option value="active">เปิดใช้งาน</option>
             <option value="inactive">ปิดใช้งาน</option>
           </select>
@@ -260,6 +260,12 @@ const form = ref({
   status: "active",
   best_selling: 1,
 });
+
+
+const updateCate =async ()=>{
+  categories.value = await $fetch("/api/categories?active=1");
+
+}
 
 onMounted(async () => {
   brands.value = await $fetch("/api/brands?active=1");
