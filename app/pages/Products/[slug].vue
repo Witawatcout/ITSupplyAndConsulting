@@ -72,7 +72,7 @@
         <h2
           class="text-lg sm:text-xl lg:text-2xl font-bold mb-6 text-gray-900 text-center lg:text-left"
         >
-          รายละเอียดสินค้า
+          Description
         </h2>
 
         <div class="flex flex-col divide-y divide-gray-200">
@@ -94,11 +94,14 @@
 
       <!-- 🧩 Section 3: สินค้าหมวดเดียวกัน -->
       <div v-if="related.length" class="mt-16">
-        <h2
-          class="text-xl sm:text-2xl font-bold mb-6 text-gray-900 text-center lg:text-left"
-        >
-          สินค้าที่ประเภทเดียวกัน
-        </h2>
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-4 h-8 bg-mred rounded-md" />
+          <h2
+            class="text-xl sm:text-2xl font-bold text-mred text-center lg:text-left"
+          >
+            Same type of product
+          </h2>
+        </div>
 
         <Swiper
           :modules="[Navigation]"
@@ -124,11 +127,14 @@
 
       <!-- 🛒 Section 4: สินค้าที่เกี่ยวข้อง -->
       <div v-if="recommended.length" class="mt-16">
-        <h2
-          class="text-xl sm:text-2xl font-bold mb-6 text-gray-900 text-center lg:text-left"
-        >
-          สินค้าที่เกี่ยวข้อง
-        </h2>
+                <div class="flex items-center gap-3 mb-6">
+          <div class="w-4 h-8 bg-mred rounded-md" />
+          <h2
+            class="text-xl sm:text-2xl font-bold text-mred text-center lg:text-left"
+          >
+            Related Item
+          </h2>
+        </div>
 
         <Swiper
           :modules="[Navigation]"
@@ -167,7 +173,6 @@
     </div>
   </div>
 </template>
-
 
 <script setup lang="ts">
 import { useRoute } from "vue-router";
@@ -229,7 +234,6 @@ onMounted(async () => {
     images: { image_url: string }[];
     recommended: any[];
     related: any[];
-
   }>(`/api/products/${slug}`);
 
   product.value = res.product;
