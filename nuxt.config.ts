@@ -30,6 +30,9 @@ export default defineNuxtConfig({
   ui: {
     colorMode: false,
   },
+   image: {
+    provider: 'none',
+  },
 
   modules: [
     "@nuxt/image",

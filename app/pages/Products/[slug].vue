@@ -1,11 +1,11 @@
 <template>
-  <div class="max-w-7xl mx-auto px-4 py-10">
+  <div class="container mx-auto px-3 sm:px-6 lg:px-8 py-10">
     <!-- 🧭 Breadcrumb -->
-    <UBreadcrumb :items="breadcrumbItems" class="mb-4" />
+    <UBreadcrumb :items="breadcrumbItems" class="mb-6" />
 
     <div v-if="product">
       <!-- 🖼 Section 1: รูปภาพ + ข้อมูล -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
         <!-- Carousel -->
         <div class="w-full">
           <UCarousel
@@ -18,7 +18,7 @@
             <template #default="{ item }">
               <NuxtImg
                 :src="item"
-                class="object-contain w-full h-[280px] sm:h-[350px] md:h-[400px] bg-gray-50"
+                class="object-contain w-full h-[260px] sm:h-[320px] md:h-[380px] lg:h-[420px] bg-gray-50"
                 alt="Product image"
               />
             </template>
@@ -26,22 +26,20 @@
         </div>
 
         <!-- ข้อมูลสินค้า -->
-        <div class="flex flex-col gap-4 text-center md:text-left">
+        <div class="flex flex-col gap-3 text-center lg:text-left">
           <h1
-            class="text-2xl sm:text-3xl font-bold text-gray-900 leading-snug break-words"
+            class="text-xl sm:text-2xl lg:text-3xl font-bold text-gray-900 leading-snug"
           >
             {{ product.name }}
           </h1>
 
-          <div
-            class="flex justify-center md:justify-start flex-wrap gap-2 sm:gap-3"
-          >
+          <div class="flex flex-wrap justify-center lg:justify-start gap-2">
             <UBadge color="primary">{{ product.brand_name }}</UBadge>
             <UBadge color="secondary">{{ product.category_name }}</UBadge>
           </div>
 
           <p
-            class="text-2xl sm:text-3xl font-semibold text-mred mt-3 text-center md:text-left"
+            class="text-xl sm:text-2xl lg:text-3xl font-semibold text-mred mt-3"
           >
             ฿{{ Number(product.price).toLocaleString() }}
           </p>
@@ -54,7 +52,7 @@
 
           <div
             v-if="product.datasheet_url"
-            class="pt-4 flex justify-center md:justify-end"
+            class="pt-4 flex justify-center lg:justify-end"
           >
             <a
               :href="product.datasheet_url"
@@ -68,9 +66,11 @@
       </div>
 
       <!-- 📋 Section 2: รายละเอียดสินค้า -->
-      <div class="mt-12 bg-gray-50 rounded-xl p-6 sm:p-8 shadow-sm">
+      <div
+        class="mt-12 bg-gray-50 rounded-xl p-5 sm:p-8 shadow-sm border border-gray-100"
+      >
         <h2
-          class="text-xl sm:text-2xl font-bold mb-6 text-gray-900 text-center md:text-left"
+          class="text-lg sm:text-xl lg:text-2xl font-bold mb-6 text-gray-900 text-center lg:text-left"
         >
           รายละเอียดสินค้า
         </h2>
@@ -79,7 +79,7 @@
           <div
             v-for="(attr, i) in attributes"
             :key="i"
-            class="py-3 grid grid-cols-1 sm:grid-cols-[180px_1fr] gap-3 sm:gap-6 items-start"
+            class="py-3 grid grid-cols-1 sm:grid-cols-[150px_1fr] gap-3 sm:gap-6"
           >
             <label class="font-medium text-gray-700 text-sm sm:text-base">{{
               attr.name
@@ -91,114 +91,69 @@
           </div>
         </div>
       </div>
-      <div v-if="recommended.length" class="mt-16">
+
+      <!-- 🧩 Section 3: สินค้าหมวดเดียวกัน -->
+      <div v-if="related.length" class="mt-16">
         <h2
-          class="text-2xl font-bold mb-6 text-gray-900 text-center md:text-left"
+          class="text-xl sm:text-2xl font-bold mb-6 text-gray-900 text-center lg:text-left"
         >
           สินค้าที่ประเภทเดียวกัน
         </h2>
 
         <Swiper
           :modules="[Navigation]"
-          :slides-per-view="1"
-          :space-between="20"
           navigation
+          :slides-per-view="1.2"
+          :space-between="16"
           :breakpoints="{
-            500: { slidesPerView: 1 },
-            600: { slidesPerView: 2 },
+            480: { slidesPerView: 1.5 },
+            640: { slidesPerView: 2 },
             1024: { slidesPerView: 3 },
-            1200: { slidesPerView: 4 },
+            1280: { slidesPerView: 4 },
           }"
         >
-          <SwiperSlide v-for="(item, index) in related" :key="index">
-            <NuxtLink
-                :to="`/products/${item.slug}`"
-                class="group relative rounded-2xl bg-white shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300"
-              >
-                <div
-                  class="rounded-t-2xl bg-gray-100 aspect-[4/3] flex items-center justify-center overflow-hidden"
-                >
-                  <NuxtImg
-                    :src="item.image_url"
-                    :alt="item.name"
-                    class="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
-                  />
-                </div>
-
-                <div class="p-4  border border-t-0 rounded-b-2xl border-gray-200">
-                  <h3 class="text-sm font-medium text-gray-900 line-clamp-2 truncate">
-                    {{ item.name }}
-                  </h3>
-
-                  <div class="mt-3 flex items-center justify-between">
-                    <div class="text-xs text-gray-500">
-                      {{ item.brand_name }} • {{ item.category_name }}
-                    </div>
-                    <div class="text-right text-lg font-bold text-rose-600">
-                      ฿{{ Number(item.price).toLocaleString() }}
-                    </div>
-                  </div>
-                </div>
-              </NuxtLink>
+          <SwiperSlide
+            v-for="(item, index) in related"
+            :key="index"
+            class="flex"
+          >
+            <ProductCard :item="item" />
           </SwiperSlide>
         </Swiper>
       </div>
-      <!-- 🛒 Section 3: สินค้าที่เกี่ยวข้อง -->
+
+      <!-- 🛒 Section 4: สินค้าที่เกี่ยวข้อง -->
       <div v-if="recommended.length" class="mt-16">
         <h2
-          class="text-2xl font-bold mb-6 text-gray-900 text-center md:text-left"
+          class="text-xl sm:text-2xl font-bold mb-6 text-gray-900 text-center lg:text-left"
         >
           สินค้าที่เกี่ยวข้อง
         </h2>
 
         <Swiper
           :modules="[Navigation]"
-          :slides-per-view="1"
-          :space-between="20"
           navigation
+          :slides-per-view="1.2"
+          :space-between="16"
           :breakpoints="{
-            500: { slidesPerView: 1 },
-            600: { slidesPerView: 2 },
+            480: { slidesPerView: 1.5 },
+            640: { slidesPerView: 2 },
             1024: { slidesPerView: 3 },
-            1200: { slidesPerView: 4 },
+            1280: { slidesPerView: 4 },
           }"
         >
-          <SwiperSlide v-for="(item, index) in recommended" :key="index">
-            <NuxtLink
-                :to="`/products/${item.slug}`"
-                class="group relative rounded-2xl bg-white shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300"
-              >
-                <div
-                  class="rounded-t-2xl bg-gray-100 aspect-[4/3] flex items-center justify-center overflow-hidden"
-                >
-                  <NuxtImg
-                    :src="item.image_url"
-                    :alt="item.name"
-                    class="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
-                  />
-                </div>
-
-                <div class="p-4  border border-t-0 rounded-b-2xl border-gray-200">
-                  <h3 class="text-sm font-medium text-gray-900 line-clamp-2 truncate">
-                    {{ item.name }}
-                  </h3>
-
-                  <div class="mt-3 flex items-center justify-between">
-                    <div class="text-xs text-gray-500">
-                      {{ item.brand_name }} • {{ item.category_name }}
-                    </div>
-                    <div class="text-right text-lg font-bold text-rose-600">
-                      ฿{{ Number(item.price).toLocaleString() }}
-                    </div>
-                  </div>
-                </div>
-              </NuxtLink>
+          <SwiperSlide
+            v-for="(item, index) in recommended"
+            :key="index"
+            class="flex"
+          >
+            <ProductCard :item="item" />
           </SwiperSlide>
         </Swiper>
       </div>
     </div>
 
-    <!-- Loading state -->
+    <!-- Loading -->
     <div
       v-else
       class="flex flex-col items-center justify-center py-40 text-gray-500"
@@ -212,6 +167,7 @@
     </div>
   </div>
 </template>
+
 
 <script setup lang="ts">
 import { useRoute } from "vue-router";
