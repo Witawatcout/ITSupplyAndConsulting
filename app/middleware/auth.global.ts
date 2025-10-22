@@ -4,7 +4,7 @@ export default defineNuxtRouteMiddleware((to) => {
   const auth = useAuthStore();
 
   // ✅ หน้า public ทั้งหมด
-  const publicPages = ["/", "/login", "/about"];
+  const publicPages = ["/", "/login", "/contact"];
   const publicPrefixes = ["/products"]; // ✅ อนุญาตทุกหน้าใต้ products
 
   // ✅ ถ้าอยู่ใน publicPages → ผ่าน

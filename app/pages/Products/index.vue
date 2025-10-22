@@ -69,9 +69,10 @@
 
 <script setup lang="ts">
 import { useRoute } from "vue-router";
+import { useProductStore } from "~/store/useProduct";
 const route = useRoute();
 const { get } = useApi();
-
+const product = useProductStore();
 const allProduct = ref<any[]>([]);
 const categories = ref<string[]>([]);
 const brands = ref<string[]>([]);
@@ -82,12 +83,13 @@ const loading = ref(true); // ✅ เพิ่มสถานะ loading
 onMounted(async () => {
   try {
     // โหลดสินค้าAllครั้งเดียว
-    const res: { products: any[] } = await get("/api/products");
-    allProduct.value = res.products;
+    await product.fetchProducts();
+
+    allProduct.value = product.products;
 
     // ดึงรายชื่อแบรนด์และหมวดจากข้อมูลสินค้าโดยตรง
-    brands.value = ["All", ...new Set(res.products.map((p) => p.brand_name))];
-    categories.value = ["All", ...new Set(res.products.map((p) => p.category_name))];
+    brands.value = ["All", ...new Set(product.products.map((p) => p.brand_name))];
+    categories.value = ["All", ...new Set(product.products.map((p) => p.category_name))];
 
     // อ่านค่า filter จาก URL ถ้ามี
     categoryFilter.value = route.query.category as string;

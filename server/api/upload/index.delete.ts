@@ -4,6 +4,8 @@ import { requireAuth } from "~~/server/utils/auth";
 import { query } from "~~/server/utils/db";
 
 export default defineEventHandler(async (event) => {
+  const config = useRuntimeConfig();
+
   const user = await requireAuth(event);
   if (user.role !== "admin")
     throw createError({ statusCode: 403, statusMessage: "Forbidden" });
@@ -12,9 +14,13 @@ export default defineEventHandler(async (event) => {
   const queryParam = getQuery(event);
   const url = queryParam.url as string;
 
-  if (!url) throw createError({ statusCode: 400, statusMessage: "Missing url" });
+  if (!url)
+    throw createError({ statusCode: 400, statusMessage: "Missing url" });
 
-  const uploadRoot = path.join(process.cwd(), "public/uploads");
+  const uploadRoot =
+    config.envName === "prod"
+      ? path.resolve(".output/public/uploads")
+      : path.resolve("public/uploads");
   const safePath = url.replace(/^\/uploads\//, ""); // product/filename.jpg
   const filePath = path.join(uploadRoot, safePath);
 
@@ -33,7 +39,10 @@ export default defineEventHandler(async (event) => {
       console.warn("⚠️ File not found on disk, skip unlink");
     } else {
       console.error("❌ fs.unlink error:", err);
-      throw createError({ statusCode: 500, statusMessage: "File system error" });
+      throw createError({
+        statusCode: 500,
+        statusMessage: "File system error",
+      });
     }
   }
 

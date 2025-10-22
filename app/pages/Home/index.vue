@@ -152,7 +152,7 @@
         <div class="w-4 h-8 bg-mred rounded-md" />
         <label class="text-mred"> Our Products </label>
       </div>
-      <div class="flex justify-between items-center">
+      <div class="flex justify-between items-center mb-5">
         <label class="font-bold text-xl"> Explore Our Products</label>
         <div
           class="bg-mred px-5 py-3 rounded-lg text-white cursor-pointer"
@@ -174,7 +174,10 @@ import { Navigation, Pagination, Autoplay } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
+import { useProductStore } from "~/store/useProduct";
+
 const { post, del, get } = useApi();
+const product = useProductStore();
 
 const allProduct = ref();
 const maxProduct = ref();
@@ -182,8 +185,9 @@ const maxProduct = ref();
 const bestSellingProduct = ref();
 
 onMounted(async () => {
-  const res: { products: [] } = await get("api/products");
-  allProduct.value = res.products;
+  await product.fetchProducts();
+
+  allProduct.value = product.products;
   maxProduct.value = allProduct.value
     .sort(() => Math.random() - 0.5)
     .slice(0, 8);
