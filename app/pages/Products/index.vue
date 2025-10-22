@@ -1,5 +1,5 @@
 <template>
-  <div class="pt-20 flex flex-col container mx-auto gap-10">
+  <div class="pt-20 pb-10 flex flex-col container mx-auto gap-10">
     <!-- 🔹 หัวข้อ -->
     <div class="flex justify-between items-center flex-wrap gap-4">
       <h1 class="text-2xl font-medium">

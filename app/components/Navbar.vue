@@ -84,13 +84,14 @@ watch(selectedItem, (val: any) => {
           />
         </div>
       </div>
-      <div class="hidden lg:flex ml-10">
+      <div class="hidden lg:flex ml-5">
         <UModal v-model:open="open">
           <UButton
             label="ชื่อสินค้า / Part Number"
             color="neutral"
             variant="subtle"
             icon="i-lucide-search"
+            class="rounded-full px-3 py-2"
           />
 
           <template #content>
@@ -116,7 +117,7 @@ watch(selectedItem, (val: any) => {
           color="neutral"
           variant="subtle"
           icon="i-lucide-search"
-          class="w-full"
+          class="w-full rounded-full px-3 py-2"
         />
 
         <template #content>

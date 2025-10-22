@@ -1,18 +1,15 @@
 <template>
-  <div class="pt-20 flex flex-col container mx-auto">
+  <div class="pt-20 pb-10 flex flex-col container mx-auto">
     <div class="space-y-10 flex flex-col justify-center items-center">
       <div class="text-center font-black text-5xl">
         IT Supply And Consulting
       </div>
       <div>
-        <p class="text-center text-mred">
-          Lorem ipsum, dolor sit amet consectetur adipisicing elit. Maiores
-          cumque repudiandae repellat eos pariatur natus nesciunt, dolorum
-          dolore similique aperiam.
-        </p>
-        <p class="text-center text-mred">
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptatibus,
-          nemo.
+        <p class="text-center">บริษัท ไอทีซัพพลาย แอนด์ คอนซัลติ้ง จำกัด</p>
+        <p class="text-center">
+          ก่อตั้งขึ้นตั้งแต่ปี พ.ศ. 2548
+          โดยทีมงานผู้เชี่ยวชาญด้านระบบคอมพิวเตอร์และอุปกรณ์ไอที
+          ที่มีประสบการณ์ยาวนานกว่า 20 ปีในวงการเทคโนโลยีสารสนเทศ
         </p>
       </div>
       <div
@@ -92,7 +89,9 @@
                   />
                 </div>
 
-                <div class="p-4  border border-t-0 rounded-b-2xl border-gray-200">
+                <div
+                  class="p-4 border border-t-0 rounded-b-2xl border-gray-200"
+                >
                   <h3 class="text-sm font-medium text-gray-900 line-clamp-2">
                     {{ item.name }}
                   </h3>
@@ -120,12 +119,13 @@
         </div>
         <div class="lg:w-1/2">
           <p class="text-center lg:text-left">
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Esse modi
-            eaque ducimus corporis natus. Nisi asperiores error dolores tempora,
-            blanditiis cumque beatae et vitae repudiandae perspiciatis
-            assumenda. Perspiciatis consequuntur molestiae aliquid, animi in
-            tempore fuga nostrum dolorum porro unde, autem libero assumenda!
-            Voluptatum totam asperiores consectetur magnam ut non sequi.
+            บริษัทไอทีซัพพลาย แอนด์ คอนซัลติ้ง จำกัด ดำเนินธุรกิจจำหน่ายอุปกรณ์
+            IT และคอมพิวเตอร์ ตั้งแต่ปี พ.ศ. 2548
+            โดยทีมงานที่มีประสบการณ์ยาวนานกว่า 20 ปี
+            เรามุ่งมั่นเป็นส่วนหนึ่งในการจัดหาและให้คำปรึกษา
+            เพื่อแก้ไขปัญหาด้านอุปกรณ์ IT ให้ลูกค้าได้รับสินค้าที่ตรงความต้องการ
+            ถูกต้อง และพร้อมใช้งาน ลูกค้าสามารถติดต่อเราได้ทุกเมื่อ
+            เรายินดีให้บริการด้วยความจริงใจและเป็นมืออาชีพ
           </p>
         </div>
       </div>
@@ -133,12 +133,11 @@
       <div class="flex flex-col lg:flex-row gap-5">
         <div class="lg:w-1/2">
           <p class="text-center lg:text-left">
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Esse modi
-            eaque ducimus corporis natus. Nisi asperiores error dolores tempora,
-            blanditiis cumque beatae et vitae repudiandae perspiciatis
-            assumenda. Perspiciatis consequuntur molestiae aliquid, animi in
-            tempore fuga nostrum dolorum porro unde, autem libero assumenda!
-            Voluptatum totam asperiores consectetur magnam ut non sequi.
+            ตลอดระยะเวลาการดำเนินงาน เรามุ่งมั่นในการเป็น “พันธมิตรทางเทคโนโลยี
+            (Technology Partner)” ที่ลูกค้าสามารถไว้วางใจได้
+            โดยเรามีความเชี่ยวชาญในด้านการ จัดจำหน่าย ติดตั้ง ให้คำปรึกษา
+            และดูแลหลังการขาย ครอบคลุมตั้งแต่อุปกรณ์คอมพิวเตอร์ อุปกรณ์เครือข่าย
+            ไปจนถึงระบบโครงสร้างพื้นฐานทาง IT ขององค์กร
           </p>
         </div>
         <div class="lg:w-1/2">

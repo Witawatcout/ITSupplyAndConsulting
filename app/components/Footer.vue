@@ -2,24 +2,45 @@
 
 <template>
   <div
-    class="px-4 pt-16 mx-auto sm:max-w-xl md:max-w-full lg:max-w-screen-xl md:px-24 lg:px-8"
+    class="px-4 pt-16 md:px-24 lg:px-8 w-full bg-gradient-to-br from-neutral-950 via-zinc-900 to-neutral-800 text-white"
   >
+  <div class="container mx-auto w-full">
     <div class="grid gap-16 row-gap-10 mb-8 lg:grid-cols-6">
       <div class="md:max-w-md lg:col-span-2">
         <a title="IT Supply And Consulting Co" class="inline-flex items-center">
-          <span class="text-xl font-bold tracking-wide text-gray-800 uppercase"
+          <span class="text-xl font-bold tracking-wide text-mred uppercase"
             >IT Supply And Consulting Co.</span
           >
         </a>
         <div class="mt-4 lg:max-w-sm">
-          <p class="text-sm text-gray-800">
+          <p class="text-sm text-gray-400">
             บ.ไอที ซัพพลาย แอนด์ คอนซัลติ้ง จก. ที่อยู่156/6 ซ.สยามรัตนา
             ถ.ประชาราษฎร์บำเพ็ญ แขวงห้วยขวาง เขตห้วยขวาง กรุงเทพฯ 10320 โทร. 02
             277 5820
           </p>
-          <p class="mt-4 text-sm text-gray-800">
+          <p class="mt-4 text-sm text-gray-400 indent-8">
             ดำเนินกิจการเกี่ยวกับ จำหน่ายอุปกรณ์ไอทีและคอมพิวเตอร์ ตั้งแต่ปี
-            พ.ศ. 2548
+            พ.ศ. 2548 ด้วยประสบการณ์ยาวนานกว่า เราจึงขอเป็นส่วนหนึ่งในการจัดหาและแก้ไขปัญหาดให้ลูกค้า เกี่ยวกับสินค้าที่ต้องการใช้งานได้อย่างถูกต้องและรวดเร็ว
+          </p>
+          <p class="mt-4 text-sm text-gray-400">
+            อีเมล :
+            <a
+              href="mailto:info@itsupplyandconsulting.co.th"
+              class="text-mred hover:underline"
+            >
+              info@itsupplyandconsulting.co.th
+            </a>
+            <br />
+
+            เว็บไซต์ :
+            <a
+              href="https://itsupplyandconsulting.co.th"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-mred  hover:underline"
+            >
+              https://itsupplyandconsulting.co.th
+            </a>
           </p>
         </div>
       </div>
@@ -27,33 +48,33 @@
         class="grid grid-cols-2 gap-5 row-gap-8 lg:col-span-4 md:grid-cols-4"
       >
         <div>
-          <p class="font-semibold tracking-wide text-gray-800">Category</p>
+          <p class="font-semibold tracking-wide text-white">Category</p>
           <ul class="mt-2 space-y-2">
             <li>
               <a
                 href="/"
-                class="text-gray-600 transition-colors duration-300 hover:text-deep-purple-accent-400"
+                class="text-gray-400 transition-colors duration-300 hover:text-deep-purple-accent-400"
                 >News</a
               >
             </li>
             <li>
               <a
                 href="/"
-                class="text-gray-600 transition-colors duration-300 hover:text-deep-purple-accent-400"
+                class="text-gray-400 transition-colors duration-300 hover:text-deep-purple-accent-400"
                 >World</a
               >
             </li>
             <li>
               <a
                 href="/"
-                class="text-gray-600 transition-colors duration-300 hover:text-deep-purple-accent-400"
+                class="text-gray-400 transition-colors duration-300 hover:text-deep-purple-accent-400"
                 >Games</a
               >
             </li>
             <li>
               <a
                 href="/"
-                class="text-gray-600 transition-colors duration-300 hover:text-deep-purple-accent-400"
+                class="text-gray-400 transition-colors duration-300 hover:text-deep-purple-accent-400"
                 >References</a
               >
             </li>
@@ -203,5 +224,7 @@
         </a>
       </div> -->
     </div>
+  </div>
+
   </div>
 </template>

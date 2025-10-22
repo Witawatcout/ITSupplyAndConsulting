@@ -53,7 +53,7 @@ const onSubmit = async (payload: FormSubmitEvent<Schema>) => {
 </script>
 
 <template>
-  <div class="flex flex-col items-center justify-center gap-4 p-4 flex-1">
+  <div class="flex flex-col items-center justify-center gap-4 p-4 flex-1 min-h-screen ">
     <UPageCard class="w-full max-w-md">
       <UAuthForm
         :schema="schema"

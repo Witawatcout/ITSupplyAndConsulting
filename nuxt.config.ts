@@ -21,6 +21,12 @@ export default defineNuxtConfig({
     tokenExpires: process.env.TOKEN_EXPIRES,
     tokenName: process.env.TOKEN_NAME,
 
+
+    mailAdmin: process.env.MAIL_ADMIN,
+    mailPass: process.env.MAIL_PASS,
+    mailHost: process.env.MAIL_HOST,
+    mailPort: process.env.MAIL_PORT,
+
     // ค่า public จะถูก expose ไป client ได้
     public: {
       apiBase: process.env.API_BASE || "http://localhost:3000",

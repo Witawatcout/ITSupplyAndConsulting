@@ -7,15 +7,13 @@ import AdminPage from "./AdminPage/index.vue";
 import AddProduct from "./Products/Add.vue";
 import AddBrand from "./Brands/Add.vue";
 
-
 const items = computed<NavigationMenuItem[]>(() => [
   { label: "Admin", key: "admin", component: AdminPage },
   { label: "Product", key: "product", component: AddProduct },
   { label: "Brand", key: "AddBrand", component: AddBrand },
-
 ]);
 
-const underlineActive: any = ref(items.value[1]);
+const underlineActive: any = ref(items.value[0]);
 
 const action = (item: NavigationMenuItem, e?: Event) => {
   if (item.onSelect) item.onSelect(e as Event);
@@ -40,10 +38,10 @@ const action = (item: NavigationMenuItem, e?: Event) => {
       </div>
     </div>
 
-      <div class="flex-1">
-    <Transition name="page" mode="out-in">
+    <div class="flex-1">
+      <Transition name="page" mode="out-in">
         <component :is="underlineActive.component" />
-    </Transition>
-      </div>
+      </Transition>
+    </div>
   </div>
 </template>
