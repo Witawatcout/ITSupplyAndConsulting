@@ -4,20 +4,97 @@
       <h1 class="text-2xl font-medium">Product List</h1>
 
       <div class="flex gap-3 flex-wrap justify-end grow">
-        <UButton
-          color="info"
-          icon="i-lucide-trash"
-          :disabled="
-            table?.tableApi?.getFilteredSelectedRowModel().rows.length == 0
-          "
-          @click="
-            changeStatus(table?.tableApi?.getFilteredSelectedRowModel().rows)
-          "
-        >
-          เปลี่ยนสถานะที่เลือก ({{
-            table?.tableApi?.getFilteredSelectedRowModel().rows.length || 0
-          }})
-        </UButton>
+        <UModal v-model:open="openModal">
+          <!-- ปุ่มเปิด Modal -->
+          <UButton
+            color="primary"
+            icon="i-lucide-settings-2"
+            variant="solid"
+            :disabled="
+              table?.tableApi?.getFilteredSelectedRowModel().rows.length == 0
+            "
+          >
+            เปลี่ยนสถานะที่เลือก ({{
+              table?.tableApi?.getFilteredSelectedRowModel().rows.length || 0
+            }})
+          </UButton>
+
+          <!-- เนื้อหา Modal -->
+          <template #content>
+            <div class="p-6 space-y-6">
+              <!-- รายการสินค้าที่เลือก -->
+              <div
+                v-if="
+                  table?.tableApi?.getFilteredSelectedRowModel().rows.length
+                "
+              >
+                <h2
+                  class="text-xl font-semibold text-gray-800 flex items-center gap-2 mb-2"
+                >
+                  <UIcon name="i-lucide-list-check" class="text-green-600" />
+                  รายการที่เลือก
+                </h2>
+
+                <div
+                  class="max-h-60 overflow-auto rounded-lg border border-gray-200 bg-gray-50 p-3 space-y-2"
+                >
+                  <div
+                    v-for="(
+                      value, i
+                    ) in table?.tableApi?.getFilteredSelectedRowModel().rows"
+                    :key="i"
+                    class="flex items-center gap-2 text-gray-700"
+                  >
+                    <UIcon name="i-lucide-box" class="text-gray-400" />
+                    <span>{{ value.original.name }}</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ปุ่มเลือกสถานะ -->
+              <div
+                class="flex justify-between items-center pt-2 border-t border-gray-200"
+              >
+                <div class="flex gap-3">
+                  <UButton
+                    @click="status = 'active'"
+                    icon="i-lucide-check-circle"
+                    :color="status === 'active' ? 'success' : 'neutral'"
+                    variant="solid"
+                  >
+                    เปิดใช้งาน
+                  </UButton>
+
+                  <UButton
+                    @click="status = 'inactive'"
+                    icon="i-lucide-x-circle"
+                    :color="status === 'inactive' ? 'error' : 'neutral'"
+                    variant="solid"
+                  >
+                    ปิดใช้งาน
+                  </UButton>
+                </div>
+
+                <UButton
+                  @click="
+                    changeStatus(
+                      table?.tableApi
+                        ?.getFilteredSelectedRowModel()
+                        .rows.map((r) => r.original.id) || [],
+                      status
+                    )
+                  "
+                  color="secondary"
+                  icon="i-lucide-send"
+                  variant="soft"
+                >
+                  ตกลง
+                </UButton>
+              </div>
+            </div>
+          </template>
+        </UModal>
+
         <UButton
           color="error"
           icon="i-lucide-trash"
@@ -125,7 +202,7 @@
       :open="openDialogEdit"
       fullscreen
       :title="`แก้ไขสินค้า ${currProductSelect?.name || ''}`"
-      @update:open="(val) => openDialogEdit = val"
+      @update:open="(val) => (openDialogEdit = val)"
     >
       <template #body>
         <Edit :product-data="currProductSelect" />
@@ -147,19 +224,22 @@ interface User {
   email: string;
   role: string;
 }
+
+const { post, del, put } = useApi();
+const status = ref("active");
 const product = useProductStore();
 const UCheckbox = resolveComponent("UCheckbox");
 const table = useTemplateRef("tableRef");
 const toast = useToast();
 const { copy } = useClipboard();
 const globalFilter = ref("");
-const allProduct = ref<any[]>([]);
+const allProduct = computed(() => product.products);
 const brands = ref<string[]>([]);
 const categories = ref<string[]>([]);
 const categoryFilter = ref<string>();
 const loading = ref(true); // ✅ เพิ่มสถานะ loading
 const brandFilter = ref<string>();
-
+const openModal = ref(false)
 const filteredProducts = computed(() => {
   return allProduct.value.filter((p) => {
     // ✅ ฟิลเตอร์แบรนด์
@@ -264,20 +344,21 @@ const deleteSelected = (data: any) => {
   console.log(data);
 };
 
-const changeStatus = (data: any) => {
-  console.log(data);
+const changeStatus = async (id: number[], status: string) => {
+  const res: any = await put("/api/products/active", {
+    ids: id,
+    status: status,
+  });
+  openModal.value =false
+  await product.refreshProducts()
 };
 
 onMounted(async () => {
   try {
-    // โหลดสินค้าAllครั้งเดียว
     await product.fetchProducts();
-
-    allProduct.value = product.products;
 
     console.log(allProduct.value);
 
-    // ดึงรายชื่อแบรนด์และหมวดจากข้อมูลสินค้าโดยตรง
     brands.value = [
       "All",
       ...new Set(product.products.map((p) => p.brand_name)),

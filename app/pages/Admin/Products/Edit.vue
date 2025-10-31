@@ -275,7 +275,7 @@ import { useAuthStore } from "@/store/auth";
 import { useProductStore } from "~/store/useProduct";
 
 const auth = useAuthStore();
-const { post, del } = useApi();
+const { post, del,put } = useApi();
 const message = ref("");
 const brands = ref();
 const categories = ref();
@@ -306,17 +306,11 @@ function addImage() {
 async function submitProduct() {
   try {
     console.log(form.value);
-    // const res = await $fetch("/api/products", {
-    //   method: "POST",
-    //   body: form.value,
-    //   headers: {
-    //     Authorization: `Bearer ${auth.token}`,
-    //   },
-    // });
-    // message.value = "✅ เพิ่มสินค้าเรียบร้อยแล้ว";
-    // console.log("Product Created:", res);
-    // form.value.name = "";
-    await product.fetchProducts();
+    const res = await put("/api/products/"+form.value.id,form.value);
+    console.log(res);
+
+    message.value = "✅ อัพเดทสินค้าเรียบร้อยแล้ว";
+    await product.refreshProducts()
   } catch (err: any) {
     console.error(err);
     message.value = "❌ เกิดข้อผิดพลาด: " + err?.data?.statusMessage;

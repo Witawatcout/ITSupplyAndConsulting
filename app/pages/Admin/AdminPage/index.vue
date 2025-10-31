@@ -25,10 +25,12 @@
 <script setup lang="ts">
 import type { NavigationMenuItem } from "@nuxt/ui";
 import Contact from "./Contact.vue";
+import Dashboard from "./Dashboard.vue";
+
 
 const items = computed<NavigationMenuItem[]>(() => [
+  { label: "Dashboard", key: "Dashboard", component: Dashboard },
   { label: "Contact", key: "Contact", component: Contact },
-  { label: "Dashboard", key: "Dashboard", component: Contact },
 ]);
 
 const underlineActive: any = ref(items.value[0]);
