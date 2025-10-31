@@ -321,13 +321,13 @@ onMounted(async () => {
 // ค่าคำนวณ
 const totalProducts = computed(() => products.value.length);
 const activeProducts = computed(() =>
-  products.value.filter((p) => p.status === "active").length
+  products.value.filter((p:any) => p.status === "active").length
 );
 const inactiveProducts = computed(() =>
-  products.value.filter((p) => p.status === "inactive").length
+  products.value.filter((p:any) => p.status === "inactive").length
 );
 const bestSelling = computed(() =>
-  products.value.filter((p) => p.best_selling === 1).length
+  products.value.filter((p:any) => p.best_selling === 1).length
 );
 
 const categoryCounts = computed(() => {
@@ -361,7 +361,6 @@ const pieOptions = {
   maintainAspectRatio: false,
   plugins: {
     legend: {
-      position: "bottom",
       labels: {
         padding: 15,
         font: {
@@ -411,6 +410,6 @@ const barOptions = {
 };
 
 const topProducts = computed(() =>
-  products.value.filter((p) => p.best_selling === 1).slice(0, 5)
+  products.value.filter((p:any) => p.best_selling === 1).slice(0, 5)
 );
 </script>
