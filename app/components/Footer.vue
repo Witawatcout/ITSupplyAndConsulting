@@ -1,86 +1,107 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+
+  const menu = [
+    { label: "Home", to: "/" },
+    { label: "Product", to: "/products" },
+    { label: "Contact", to: "/contact" },
+  ];
+</script>
 
 <template>
   <div
     class="px-4 pt-16 md:px-24 lg:px-8 w-full bg-gradient-to-br from-neutral-950 via-zinc-900 to-neutral-800 text-white"
   >
-  <div class="container mx-auto w-full">
-    <div class="grid gap-16 row-gap-10 mb-8 lg:grid-cols-6">
-      <div class="md:max-w-md lg:col-span-2">
-        <a title="IT Supply And Consulting Co" class="inline-flex items-center">
-          <span class="text-xl font-bold tracking-wide text-mred uppercase"
-            >IT Supply And Consulting Co.</span
+    <div class="container mx-auto w-full">
+      <div class="grid gap-16 row-gap-10 mb-8 lg:grid-cols-6">
+        <div class="md:max-w-md lg:col-span-2">
+          <a
+            title="IT Supply And Consulting Co"
+            class="inline-flex items-center"
           >
-        </a>
-        <div class="mt-4 lg:max-w-sm">
-          <p class="text-sm text-gray-400">
-            บ.ไอที ซัพพลาย แอนด์ คอนซัลติ้ง จก. ที่อยู่156/6 ซ.สยามรัตนา
-            ถ.ประชาราษฎร์บำเพ็ญ แขวงห้วยขวาง เขตห้วยขวาง กรุงเทพฯ 10320 โทร. 02
-            277 5820
-          </p>
-          <p class="mt-4 text-sm text-gray-400 indent-8">
-            ดำเนินกิจการเกี่ยวกับ จำหน่ายอุปกรณ์ไอทีและคอมพิวเตอร์ ตั้งแต่ปี
-            พ.ศ. 2548 ด้วยประสบการณ์ยาวนานกว่า เราจึงขอเป็นส่วนหนึ่งในการจัดหาและแก้ไขปัญหาดให้ลูกค้า เกี่ยวกับสินค้าที่ต้องการใช้งานได้อย่างถูกต้องและรวดเร็ว
-          </p>
-          <p class="mt-4 text-sm text-gray-400">
-            อีเมล :
-            <a
-              href="mailto:info@itsupplyandconsulting.co.th"
-              class="text-mred hover:underline"
+            <span class="text-xl font-bold tracking-wide text-mred uppercase"
+              >IT Supply And Consulting Co.</span
             >
-              info@itsupplyandconsulting.co.th
-            </a>
-            <br />
+          </a>
+          <div class="mt-4 lg:max-w-sm">
+            <p class="text-sm text-gray-400">
+              บ.ไอที ซัพพลาย แอนด์ คอนซัลติ้ง จก. ที่อยู่156/6 ซ.สยามรัตนา
+              ถ.ประชาราษฎร์บำเพ็ญ แขวงห้วยขวาง เขตห้วยขวาง กรุงเทพฯ 10320 โทร.
+              02 277 5820
+            </p>
+            <p class="mt-4 text-sm text-gray-400 indent-8">
+              ดำเนินกิจการเกี่ยวกับ จำหน่ายอุปกรณ์ไอทีและคอมพิวเตอร์ ตั้งแต่ปี
+              พ.ศ. 2548 ด้วยประสบการณ์ยาวนานกว่า
+              เราจึงขอเป็นส่วนหนึ่งในการจัดหาและแก้ไขปัญหาดให้ลูกค้า
+              เกี่ยวกับสินค้าที่ต้องการใช้งานได้อย่างถูกต้องและรวดเร็ว
+            </p>
 
-            เว็บไซต์ :
-            <a
-              href="https://itsupplyandconsulting.co.th"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-mred  hover:underline"
-            >
-              https://itsupplyandconsulting.co.th
-            </a>
-          </p>
+            <p class="text-sm text-gray-400 mt-4">
+              ให้บริการตั่งแต่ จันทร์-ศุกร์ เวลา 9.00น. ถึง 17.30น.
+            </p>
+            <p class="mt-4 text-sm text-gray-400">
+              อีเมล :
+              <a
+                href="mailto:info@itsupplyandconsulting.co.th"
+                class="text-mred hover:underline"
+              >
+                info@itsupplyandconsulting.co.th
+              </a>
+              <br />
+
+              เว็บไซต์ :
+              <a
+                href="https://itsupplyandconsulting.co.th"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-mred hover:underline"
+              >
+                https://itsupplyandconsulting.co.th
+              </a>
+            </p>
+          </div>
         </div>
-      </div>
-      <div
-        class="grid grid-cols-2 gap-5 row-gap-8 lg:col-span-4 md:grid-cols-4"
-      >
-        <div>
-          <p class="font-semibold tracking-wide text-white">Category</p>
-          <ul class="mt-2 space-y-2">
-            <li>
-              <a
-                href="/"
-                class="text-gray-400 transition-colors duration-300 hover:text-deep-purple-accent-400"
-                >News</a
-              >
-            </li>
-            <li>
-              <a
-                href="/"
-                class="text-gray-400 transition-colors duration-300 hover:text-deep-purple-accent-400"
-                >World</a
-              >
-            </li>
-            <li>
-              <a
-                href="/"
-                class="text-gray-400 transition-colors duration-300 hover:text-deep-purple-accent-400"
-                >Games</a
-              >
-            </li>
-            <li>
-              <a
-                href="/"
-                class="text-gray-400 transition-colors duration-300 hover:text-deep-purple-accent-400"
-                >References</a
-              >
-            </li>
-          </ul>
-        </div>
-        <!-- <div>
+        <div
+          class="grid grid-cols-2 gap-5 row-gap-8 lg:col-span-4 md:grid-cols-4"
+        >
+          <div>
+            <p class="font-semibold tracking-wide text-white">Category</p>
+            <div class="mt-2 space-y-2">
+            <div v-for="value in menu" @click="navigateTo(value.to)" class="text-gray-400 transition-colors duration-300 hover:text-deep-purple-accent-400 cursor-pointer">
+            {{ value.label }}
+            </div>
+            </div>
+            <!-- <ul class="mt-2 space-y-2">
+              <li>
+                <a
+                  href="/"
+                  class="text-gray-400 transition-colors duration-300 hover:text-deep-purple-accent-400"
+                  >News</a
+                >
+              </li>
+              <li>
+                <a
+                  href="/"
+                  class="text-gray-400 transition-colors duration-300 hover:text-deep-purple-accent-400"
+                  >World</a
+                >
+              </li>
+              <li>
+                <a
+                  href="/"
+                  class="text-gray-400 transition-colors duration-300 hover:text-deep-purple-accent-400"
+                  >Games</a
+                >
+              </li>
+              <li>
+                <a
+                  href="/"
+                  class="text-gray-400 transition-colors duration-300 hover:text-deep-purple-accent-400"
+                  >References</a
+                >
+              </li>
+            </ul> -->
+          </div>
+          <!-- <div>
           <p class="font-semibold tracking-wide text-gray-800">Business</p>
           <ul class="mt-2 space-y-2">
             <li>
@@ -193,13 +214,16 @@
             </li>
           </ul>
         </div> -->
+        </div>
       </div>
-    </div>
-    <div class="flex flex-col justify-between pt-5 pb-10 border-t sm:flex-row">
-      <p class="text-sm text-gray-600">
-        © Copyright {{ new Date().getFullYear() }} IT Supply And Consulting Co.
-      </p>
-      <!-- <div class="flex items-center mt-4 space-x-4 sm:mt-0">
+      <div
+        class="flex flex-col justify-between pt-5 pb-10 border-t sm:flex-row"
+      >
+        <p class="text-sm text-gray-600">
+          © Copyright {{ new Date().getFullYear() }} IT Supply And Consulting
+          Co.
+        </p>
+        <!-- <div class="flex items-center mt-4 space-x-4 sm:mt-0">
         <a href="/" class="text-gray-500 transition-colors duration-300 hover:text-deep-purple-accent-400">
           <svg viewBox="0 0 24 24" fill="currentColor" class="h-5">
             <path
@@ -223,8 +247,7 @@
           </svg>
         </a>
       </div> -->
+      </div>
     </div>
-  </div>
-
   </div>
 </template>

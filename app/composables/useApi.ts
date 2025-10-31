@@ -38,6 +38,6 @@ export function useApi() {
     get: <T>(url: string, params?: any) => request<T>(url, { method: "GET", params }),
     post: <T>(url: string, body?: any) => request<T>(url, { method: "POST", body }),
     put: <T>(url: string, body?: any) => request<T>(url, { method: "PUT", body }),
-    del: <T>(url: string, params?: any) => request<T>(url, { method: "DELETE", params }),
+    del: <T>(url: string, body?: any) => request<T>(url, { method: "DELETE", body }),
   };
 }

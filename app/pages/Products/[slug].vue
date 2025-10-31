@@ -68,6 +68,7 @@
       <!-- 📋 Section 2: รายละเอียดสินค้า -->
       <div
         class="mt-12 bg-gray-50 rounded-xl p-5 sm:p-8 shadow-sm border border-gray-100"
+        v-if="attributes.length>0"
       >
         <h2
           class="text-lg sm:text-xl lg:text-2xl font-bold mb-6 text-gray-900 text-center lg:text-left"

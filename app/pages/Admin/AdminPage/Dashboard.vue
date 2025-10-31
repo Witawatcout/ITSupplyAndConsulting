@@ -92,7 +92,7 @@
           </span>
         </div>
       </template>
-      <ul class="divide-y divide-gray-100">
+      <ul class="divide-y divide-gray-100 max-h-96 overflow-auto">
         <li
           v-for="p in topProducts"
           :key="p.id"

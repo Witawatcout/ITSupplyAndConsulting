@@ -2,6 +2,7 @@
 import { useAuthStore } from "@/store/auth";
 import type { NavigationMenuItem } from "@nuxt/ui";
 import { useProductStore } from "~/store/useProduct";
+import Logo from "~~/public/favicon.ico"
 const auth = useAuthStore();
 const route = useRoute();
 
@@ -63,9 +64,18 @@ watch(selectedItem, (val: any) => {
 
 <template>
   <UHeader mode="slideover">
-    <template #title>
-      <div class="text-mred font-bold text-2xl">IT Supply And Consulting</div>
-    </template>
+  <template #title>
+    <div class="flex items-center gap-3">
+      <img
+        :src="Logo"
+        alt="IT Supply Logo"
+        class="w-8 h-8 rounded hidden sm:flex"
+      />
+      <span class="text-mred font-bold md:text-2xl">
+        IT Supply And Consulting
+      </span>
+    </div>
+  </template>
 
     <template #right>
       <div class="gap-10 hidden lg:flex relative">

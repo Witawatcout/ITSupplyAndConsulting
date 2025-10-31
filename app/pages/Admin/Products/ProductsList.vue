@@ -216,6 +216,7 @@ import type { TableColumn, DropdownMenuItem } from "@nuxt/ui";
 import { useClipboard } from "@vueuse/core";
 import { useProductStore } from "~/store/useProduct";
 import Edit from "./Edit.vue";
+import { useLoadingStore } from "~/store/useLoadingStore";
 
 interface User {
   id: number;
@@ -226,20 +227,20 @@ interface User {
 }
 
 const { post, del, put } = useApi();
+const loading = useLoadingStore();
+
 const status = ref("active");
 const product = useProductStore();
 const UCheckbox = resolveComponent("UCheckbox");
 const table = useTemplateRef("tableRef");
 const toast = useToast();
-const { copy } = useClipboard();
 const globalFilter = ref("");
 const allProduct = computed(() => product.products);
 const brands = ref<string[]>([]);
 const categories = ref<string[]>([]);
 const categoryFilter = ref<string>();
-const loading = ref(true); // ✅ เพิ่มสถานะ loading
 const brandFilter = ref<string>();
-const openModal = ref(false)
+const openModal = ref(false);
 const filteredProducts = computed(() => {
   return allProduct.value.filter((p) => {
     // ✅ ฟิลเตอร์แบรนด์
@@ -340,8 +341,31 @@ function getDropdownActions(data: any): DropdownMenuItem[][] {
   ];
 }
 
-const deleteSelected = (data: any) => {
-  console.log(data);
+const deleteSelected = async (selectedRows: any) => {
+  try {
+    const userResponse = confirm("ต้องการที่จะลบใช่หรือมั้ย");
+    loading.show()
+    if(!userResponse) return
+    const res: any = await del("/api/products", selectedRows);
+    await product.refreshProducts();
+    toast.add({
+      title: "Success",
+      description: "ลบสินค้าเรียบร้อยแล้ว.",
+      color: "success",
+    });
+    // table.value?.tableApi.getFilteredSelectedRowModel
+
+    if (table.value) {
+      table.value.tableApi.resetRowSelection();
+    }
+    loading.hide()
+  } catch {
+    toast.add({
+      title: "Fail!",
+      description: "เกิดข้อผิดพลาดในการลบสินค้า.",
+      color: "error",
+    });
+  }
 };
 
 const changeStatus = async (id: number[], status: string) => {
@@ -349,8 +373,8 @@ const changeStatus = async (id: number[], status: string) => {
     ids: id,
     status: status,
   });
-  openModal.value =false
-  await product.refreshProducts()
+  openModal.value = false;
+  await product.refreshProducts();
 };
 
 onMounted(async () => {
@@ -371,7 +395,6 @@ onMounted(async () => {
     console.error("โหลดข้อมูลสินค้าไม่สำเร็จ:", err);
   } finally {
     // ✅ ปิดโหลดเสมอไม่ว่าจะสำเร็จหรือ error
-    loading.value = false;
   }
 });
 </script>

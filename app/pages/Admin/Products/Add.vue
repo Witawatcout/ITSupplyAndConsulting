@@ -1,233 +1,381 @@
 <template>
-  <div class="min-h-screen bg-gray-50 py-10">
-    <div class="max-w-5xl mx-auto bg-white rounded-xl shadow p-8">
-      <h1 class="text-2xl font-semibold text-gray-700 mb-8">
-        เพิ่มสินค้าใหม่ 🛒
-      </h1>
-
-      <!-- ✅ ฟอร์มเพิ่มสินค้า -->
-      <form @submit.prevent="submitProduct" class="space-y-8">
-        <!-- Brand & Category -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div>
-            <label class="block mb-1 font-medium text-gray-700l text-black">แบรนด์</label>
-            <select v-model="form.brand_id" class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-300">
-              <option disabled value="">-- เลือกแบรนด์ --</option>
-              <option v-for="b in brands?.brands" :key="b.id" :value="b.id">
-                {{ b.name }}
-              </option>
-            </select>
+  <div
+    class="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 py-12 px-4"
+  >
+    <div class="max-w-6xl mx-auto">
+      <!-- Header Section -->
+      <div class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+        <div class="flex items-center gap-3 mb-6">
+          <div
+            class="w-12 h-12 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-xl flex items-center justify-center"
+          >
+            <span class="text-2xl">🛒</span>
           </div>
-          <div class="flex flex-col w-full">
-            <label class="w-full mb-1 font-medium text-gray-700"
-              >หมวดหมู่</label
-            >
-            <div class="flex gap-3 justify-center items-center">
-              <select v-model="form.category_id" class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-300">
-                <option disabled value="">-- เลือกหมวดหมู่ --</option>
-                <option
-                  v-for="c in categories?.categories"
-                  :key="c.id"
-                  :value="c.id"
-                >
-                  {{ c.name }}
-                </option>
-              </select>
-              <div>
-                <UModal
-                  title="เพิ่มหมวดหมู่"
-                  :close="{
-                    color: 'primary',
-                    variant: 'outline',
-                    class: 'rounded-full',
-                  }"
-                >
-                  <UButton label="เพิ่ม" color="primary" variant="subtle" />
+          <div>
+            <h1 class="text-3xl font-bold text-gray-800">เพิ่มสินค้าใหม่</h1>
+            <p class="text-gray-500 text-sm mt-1">เพิ่มและจัดการข้อมูลสินค้า</p>
+          </div>
+        </div>
 
-                  <template #body>
-                    <AddCategories @on-update="updateCate" />
-                  </template>
-                </UModal>
+        <!-- Form Section -->
+        <form @submit.prevent="submitProduct" class="space-y-8">
+          <!-- Brand & Category Section -->
+          <div
+            class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-6 border border-blue-100"
+          >
+            <h3
+              class="font-semibold text-gray-700 mb-4 flex items-center gap-2"
+            >
+              <span>🏷️</span>
+              <span>แบรนด์และหมวดหมู่</span>
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label class="block mb-2 font-semibold text-gray-700 text-sm">
+                  แบรนด์ <span class="text-red-500">*</span>
+                </label>
+                <select
+                  v-model="form.brand_id"
+                  class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100 transition-all bg-white"
+                  required
+                >
+                  <option disabled value="">-- เลือกแบรนด์ --</option>
+                  <option v-for="b in brands?.brands" :key="b.id" :value="b.id">
+                    {{ b.name }}
+                  </option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block mb-2 font-semibold text-gray-700 text-sm">
+                  หมวดหมู่ <span class="text-red-500">*</span>
+                </label>
+                <div class="flex gap-3">
+                  <select
+                    v-model="form.category_id"
+                    class="flex-1 border-2 border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100 transition-all bg-white"
+                    required
+                  >
+                    <option disabled value="">-- เลือกหมวดหมู่ --</option>
+                    <option
+                      v-for="c in categories?.categories"
+                      :key="c.id"
+                      :value="c.id"
+                    >
+                      {{ c.name }}
+                    </option>
+                  </select>
+                  <UModal
+                    title="เพิ่มหมวดหมู่"
+                    :close="{
+                      color: 'primary',
+                      variant: 'outline',
+                      class: 'rounded-full',
+                    }"
+                    fullscreen
+                  >
+                    <UButton
+                      label="เพิ่ม"
+                      color="primary"
+                      variant="subtle"
+                      class="whitespace-nowrap"
+                    />
+                    <template #body>
+                      <AddCategories @on-update="updateCate" />
+                    </template>
+                  </UModal>
+                </div>
               </div>
             </div>
           </div>
-        </div>
 
-        <!-- Name & Part -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div>
-            <label class="block mb-1 font-medium text-gray-700l">ชื่อสินค้า</label>
-            <input
-              v-model="form.name"
-              type="text"
-              class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-300"
-              placeholder="เช่น Dell PowerEdge R740"
-              required
-            />
-          </div>
-          <div>
-            <label class="block mb-1 font-medium text-gray-700l">Part Number</label>
-            <input
-              v-model="form.part_number"
-              type="text"
-              class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-300"
-              placeholder="Optional"
-            />
-          </div>
-        </div>
-
-        <!-- Price -->
-        <div>
-          <label class="block mb-1 font-medium text-gray-700l">ราคา</label>
-          <input
-            v-model.number="form.price"
-            type="number"
-            class="border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-300 w-60"
-            placeholder="เช่น 25000"
-          />
-        </div>
-
-        <!-- Description -->
-        <div>
-          <label class="block mb-1 font-medium text-gray-700l">รายละเอียด</label>
-          <textarea
-            v-model="form.description"
-            rows="4"
-            class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-300"
-            placeholder="รายละเอียดสินค้า..."
-          ></textarea>
-        </div>
-
-        <!-- Datasheet -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div>
-            <label class="block mb-1 font-medium text-gray-700l">Datasheet URL</label>
-            <input
-              v-model="form.datasheet_url"
-              type="text"
-              class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-300"
-              placeholder="/uploads/pdf/file.pdf"
-            />
-          </div>
-        </div>
-
-        <!-- Attributes -->
-        <div class="bg-gray-50 p-4 rounded-lg border">
-          <div class="flex items-center justify-between mb-2">
-            <label class="font-medium text-gray-700"
-              >คุณสมบัติสินค้า (Attributes)</label
-            >
-            <button type="button" class="bg-gray-100 text-gray-700 hover:bg-gray-200 px-3 py-1 rounded-md text-sm" @click="addAttribute">
-              + เพิ่ม
-            </button>
-          </div>
-
+          <!-- Product Info Section -->
           <div
-            v-for="(attr, i) in form.attributes"
-            :key="i"
-            class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-2"
+            class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl p-6 border border-purple-100"
           >
-            <input
-              v-model="attr.name"
-              class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-300"
-              placeholder="ชื่อ เช่น CPU / RAM"
-            />
-            <input
-              v-model="attr.value"
-              class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-300"
-              placeholder="ค่า เช่น i7 / 16GB"
-            />
-            <button type="button" class="bg-red-100 text-red-700 hover:bg-red-200 px-3 py-1 rounded-md text-sm" @click="removeAttribute(i)">
-              ลบ
-            </button>
-          </div>
-        </div>
-        <div class="space-y-4">
-          <div class="space-y-3">
-            <label class="block mb-1 font-medium text-gray-700l  text-gray-700"
-              >อัปโหลดรูปภาพ</label
+            <h3
+              class="font-semibold text-gray-700 mb-4 flex items-center gap-2"
             >
-            <UInput
-              type="file"
-              multiple
-              accept="image/*"
-              @change="onFileChange"
-            />
-          </div>
+              <span>📝</span>
+              <span>ข้อมูลสินค้า</span>
+            </h3>
 
-          <!-- 🔹 Preview section -->
-          <div
-            v-if="previewUrls.length"
-            class="grid grid-cols-2 md:grid-cols-4 gap-4"
-          >
-            <div
-              v-for="(src, i) in previewUrls"
-              :key="i"
-              class="relative group border rounded-lg overflow-hidden shadow-sm bg-red-200"
-            >
-              <img
-                :src="src.localUrl"
-                alt="preview"
-                class="object-cover w-full h-40 transition-transform duration-200 group-hover:scale-105"
-                @click="
-                  () => {
-                    src.path ? (form.image_url = src.path) : null;
-                  }
-                "
-              />
-              <button
-                type="button"
-                class="absolute top-1 left-1 bg-green-500 rounded-full w-6 h-6 flex items-center justify-center opacity-80 hover:opacity-100"
-                v-if="src.path == form.image_url"
-              >
-                <Icon name="bitcoin-icons:check-filled" size="20" />
-              </button>
-              <button
-                type="button"
-                @click="removeImage(i)"
-                class="absolute top-1 right-1 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center opacity-80 hover:opacity-100"
-              >
-                ✕
-              </button>
+            <div class="space-y-6">
+              <!-- Name & Part Number -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label class="block mb-2 font-semibold text-gray-700 text-sm">
+                    ชื่อสินค้า <span class="text-red-500">*</span>
+                  </label>
+                  <input
+                    v-model="form.name"
+                    type="text"
+                    class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:border-purple-400 focus:ring-4 focus:ring-purple-100 transition-all"
+                    placeholder="เช่น Dell PowerEdge R740"
+                    required
+                  />
+                </div>
+                <div>
+                  <label class="block mb-2 font-semibold text-gray-700 text-sm">
+                    Part Number
+                  </label>
+                  <input
+                    v-model="form.part_number"
+                    type="text"
+                    class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:border-purple-400 focus:ring-4 focus:ring-purple-100 transition-all"
+                    placeholder="Optional"
+                  />
+                </div>
+              </div>
+
+              <!-- Price -->
+              <div>
+                <label class="block mb-2 font-semibold text-gray-700 text-sm">
+                  ราคา (บาท)
+                </label>
+                <input
+                  v-model.number="form.price"
+                  type="number"
+                  class="w-full md:w-80 border-2 border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:border-purple-400 focus:ring-4 focus:ring-purple-100 transition-all"
+                  placeholder="เช่น 25000"
+                />
+              </div>
+
+              <!-- Description -->
+              <div>
+                <label class="block mb-2 font-semibold text-gray-700 text-sm">
+                  รายละเอียดสินค้า
+                </label>
+                <textarea
+                  v-model="form.description"
+                  rows="4"
+                  class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:border-purple-400 focus:ring-4 focus:ring-purple-100 transition-all resize-none"
+                  placeholder="รายละเอียดสินค้า..."
+                ></textarea>
+              </div>
+
+              <!-- Datasheet URL -->
+              <div>
+                <label class="block mb-2 font-semibold text-gray-700 text-sm">
+                  Datasheet URL
+                </label>
+                <input
+                  v-model="form.datasheet_url"
+                  type="text"
+                  class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:border-purple-400 focus:ring-4 focus:ring-purple-100 transition-all"
+                  placeholder="/uploads/pdf/file.pdf"
+                />
+              </div>
             </div>
           </div>
-        </div>
 
-        <!-- Best Selling -->
-        <div>
-          <label class="block mb-1 font-medium text-gray-700l">Best Selling</label>
-          <select v-model="form.best_selling" class="border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-300 w-60">
-            <option value="1">True</option>
-            <option value="0">False</option>
-          </select>
-        </div>
-
-        <!-- Status -->
-        <div>
-          <label class="block mb-1 font-medium text-gray-700l">สถานะ</label>
-          <select v-model="form.status" class=" border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-300 w-60">
-            <option value="active">เปิดใช้งาน</option>
-            <option value="inactive">ปิดใช้งาน</option>
-          </select>
-        </div>
-
-        <!-- Submit -->
-        <div class="pt-6">
-          <button
-            type="submit"
-            class="bg-green-500 text-white hover:bg-green-600 rounded-md w-full py-3 text-lg font-semibold"
+          <!-- Attributes Section -->
+          <div
+            class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl p-6 border border-amber-100"
           >
-            ✅ บันทึกสินค้า
-          </button>
-        </div>
-      </form>
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-semibold text-gray-700 flex items-center gap-2">
+                <span>⚙️</span>
+                <span>คุณสมบัติสินค้า</span>
+              </h3>
+              <button
+                type="button"
+                class="bg-white hover:bg-amber-50 text-amber-700 border-2 border-amber-200 px-4 py-2 rounded-xl text-sm font-semibold transition-all shadow-sm hover:shadow"
+                @click="addAttribute"
+              >
+                ➕ เพิ่มคุณสมบัติ
+              </button>
+            </div>
 
-      <!-- Success Message -->
-      <div
-        v-if="message"
-        class="mt-5 p-3 rounded bg-green-100 text-green-800 text-center"
-      >
-        {{ message }}
+            <div class="space-y-3">
+              <div
+                v-for="(attr, i) in form.attributes"
+                :key="i"
+                class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center"
+              >
+                <input
+                  v-model="attr.name"
+                  class="md:col-span-4 w-full border-2 border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:border-amber-400 focus:ring-4 focus:ring-amber-100 transition-all"
+                  placeholder="ชื่อ เช่น CPU / RAM"
+                />
+                <input
+                  v-model="attr.value"
+                  class="md:col-span-6 w-full border-2 border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:border-amber-400 focus:ring-4 focus:ring-amber-100 transition-all"
+                  placeholder="ค่า เช่น Intel i7 / 16GB DDR4"
+                />
+                <button
+                  type="button"
+                  class="md:col-span-2 bg-red-50 hover:bg-red-100 text-red-600 px-4 py-3 rounded-xl text-sm font-semibold transition-all border border-red-200"
+                  @click="removeAttribute(i)"
+                >
+                  🗑️ ลบ
+                </button>
+              </div>
+              <div
+                v-if="!form.attributes.length"
+                class="text-center py-8 text-gray-400"
+              >
+                <p class="text-sm">
+                  ยังไม่มีคุณสมบัติสินค้า คลิก "เพิ่มคุณสมบัติ" เพื่อเพิ่ม
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Images Section -->
+          <div
+            class="bg-gradient-to-br from-teal-50 to-cyan-50 rounded-xl p-6 border border-teal-100"
+          >
+            <h3
+              class="font-semibold text-gray-700 mb-4 flex items-center gap-2"
+            >
+              <span>📸</span>
+              <span>รูปภาพสินค้า</span>
+            </h3>
+
+            <div class="space-y-4">
+              <!-- Upload Zone -->
+              <div
+                class="border-2 border-dashed border-teal-300 rounded-xl p-8 hover:border-teal-400 transition-all cursor-pointer bg-white hover:bg-teal-50"
+              >
+                <input
+                  type="file"
+                  multiple
+                  accept="image/*"
+                  @change="onFileChange"
+                  class="hidden"
+                  id="product-images"
+                />
+                <label
+                  for="product-images"
+                  class="cursor-pointer block text-center"
+                >
+                  <div class="text-5xl mb-3">🖼️</div>
+                  <p class="text-gray-600 font-semibold mb-1">
+                    คลิกเพื่ออัปโหลดรูปภาพ
+                  </p>
+                  <p class="text-gray-400 text-sm">
+                    รองรับไฟล์ PNG, JPG, GIF (สามารถเลือกหลายไฟล์)
+                  </p>
+                  <p class="text-teal-600 text-xs mt-2">
+                    💡 รูปจะถูกอัปโหลดเมื่อกดปุ่มบันทึกสินค้า
+                  </p>
+                </label>
+              </div>
+
+              <!-- Preview Grid -->
+              <div v-if="selectedFiles.length" class="space-y-3">
+                <p class="text-sm font-semibold text-gray-600">
+                  📋 รูปภาพที่เลือก ({{ selectedFiles.length }} รูป)
+                </p>
+                <div
+                  class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4"
+                >
+                  <div
+                    v-for="(file, i) in selectedFiles"
+                    :key="i"
+                    class="relative group"
+                  >
+                    <div
+                      class="relative border-2 rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-all cursor-pointer"
+                      :class="
+                        i === selectedCoverIndex
+                          ? 'border-teal-500 ring-4 ring-teal-200'
+                          : 'border-gray-200'
+                      "
+                      @click="selectedCoverIndex = i"
+                    >
+                      <img
+                        :src="file.preview"
+                        alt="preview"
+                        class="object-cover w-full h-32 transition-transform duration-200 group-hover:scale-105"
+                      />
+                      <div
+                        v-if="i === selectedCoverIndex"
+                        class="absolute top-2 left-2 bg-teal-500 text-white rounded-full px-2 py-1 text-xs font-bold shadow-lg flex items-center gap-1"
+                      >
+                        <span>✓</span>
+                        <span>ปก</span>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      @click="removeSelectedFile(i)"
+                      class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-7 h-7 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-lg hover:bg-red-600"
+                    >
+                      ✕
+                    </button>
+                  </div>
+                </div>
+                <p class="text-xs text-gray-500 italic">
+                  💡 คลิกที่รูปภาพเพื่อเลือกเป็นรูปหน้าปก
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Settings Section -->
+          <div
+            class="bg-gradient-to-br from-slate-50 to-gray-50 rounded-xl p-6 border border-slate-200"
+          >
+            <h3
+              class="font-semibold text-gray-700 mb-4 flex items-center gap-2"
+            >
+              <span>⚙️</span>
+              <span>การตั้งค่า</span>
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <!-- Best Selling -->
+              <div>
+                <label class="block mb-2 font-semibold text-gray-700 text-sm">
+                  สินค้าขายดี
+                </label>
+                <select
+                  v-model="form.best_selling"
+                  class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:border-slate-400 focus:ring-4 focus:ring-slate-100 transition-all bg-white"
+                >
+                  <option :value="1">⭐ ใช่ (แสดงในหน้าแรก)</option>
+                  <option :value="0">❌ ไม่ใช่</option>
+                </select>
+              </div>
+
+              <!-- Status -->
+              <div>
+                <label class="block mb-2 font-semibold text-gray-700 text-sm">
+                  สถานะ
+                </label>
+                <select
+                  v-model="form.status"
+                  class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:border-slate-400 focus:ring-4 focus:ring-slate-100 transition-all bg-white"
+                >
+                  <option value="active">✅ เปิดใช้งาน</option>
+                  <option value="inactive">⏸️ ปิดใช้งาน</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="pt-4">
+            <button
+              type="submit"
+              class="w-full bg-gradient-to-r from-emerald-500 to-emerald-600 text-white hover:from-emerald-600 hover:to-emerald-700 rounded-xl py-4 text-lg font-semibold shadow-lg hover:shadow-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+              :disabled="uploading"
+            >
+              <span
+                v-if="uploading"
+                class="flex items-center justify-center gap-2"
+              >
+                <span class="animate-spin">⏳</span>
+                <span>กำลังบันทึกและอัปโหลดรูปภาพ...</span>
+              </span>
+              <span v-else class="flex items-center justify-center gap-2">
+                <span>💾</span>
+                <span>บันทึกสินค้า</span>
+              </span>
+            </button>
+          </div>
+        </form>
       </div>
     </div>
   </div>
@@ -237,18 +385,20 @@
 import { ref, onMounted } from "vue";
 import { useAuthStore } from "@/store/auth";
 import { useProductStore } from "~/store/useProduct";
+import { useLoadingStore } from "~/store/useLoadingStore";
 
+const loading = useLoadingStore();
 const auth = useAuthStore();
 const { post, del } = useApi();
-const message = ref("");
 const brands = ref();
 const categories = ref();
 const uploading = ref(false);
-const files = ref<File[]>([]);
-const previewUrls = ref<{ localUrl: string; path?: string }[]>([]);
+const selectedFiles = ref<{ file: File; preview: string }[]>([]);
+const selectedCoverIndex = ref(0);
 const product = useProductStore();
+const toast = useToast();
 
-const form = ref({
+const form: any = ref({
   brand_id: "",
   category_id: "",
   name: "",
@@ -258,16 +408,14 @@ const form = ref({
   datasheet_url: "",
   description: "",
   attributes: [] as { name: string; value: string }[],
-  images: [] as { image_url: string }[], // ✅ ตรงกับ type
+  images: [] as { image_url: string }[],
   status: "active",
   best_selling: 1,
 });
 
-
-const updateCate =async ()=>{
+const updateCate = async () => {
   categories.value = await $fetch("/api/categories?active=1");
-
-}
+};
 
 onMounted(async () => {
   brands.value = await $fetch("/api/brands?active=1");
@@ -277,97 +425,166 @@ onMounted(async () => {
 function addAttribute() {
   form.value.attributes.push({ name: "", value: "" });
 }
+
 function removeAttribute(i: number) {
   form.value.attributes.splice(i, 1);
 }
-function addImage() {
-  form.value.images.push({ image_url: "" });
-}
 
-async function submitProduct() {
-  try {
-    const res = await $fetch("/api/products", {
-      method: "POST",
-      body: form.value,
-      headers: {
-        Authorization: `Bearer ${auth.token}`,
-      },
-    });
-    message.value = "✅ เพิ่มสินค้าเรียบร้อยแล้ว";
-    console.log("Product Created:", res);
-    form.value.name = "";
-    await product.fetchProducts();
-
-  } catch (err: any) {
-    console.error(err);
-    message.value = "❌ เกิดข้อผิดพลาด: " + err?.data?.statusMessage;
-  }
-}
-
-async function onFileChange(e: Event) {
+/** เลือกไฟล์ (ยังไม่อัปโหลด) */
+function onFileChange(e: Event) {
   const input = e.target as HTMLInputElement;
   const selected = Array.from(input.files || []);
   if (!selected.length) return;
 
-  const formData = new FormData();
-  selected.forEach((f) => formData.append("file", f));
+  // สร้าง preview URLs
+  const newFiles = selected.map((file) => ({
+    file,
+    preview: URL.createObjectURL(file),
+  }));
 
-  try {
-    const res = await $fetch<{ success: boolean; urls: string[] }>(
-      "/api/upload?type=product",
-      {
-        method: "POST",
-        body: formData,
-        headers: {
-          Authorization: `Bearer ${auth.token}`,
-        },
-      }
-    );
+  selectedFiles.value.push(...newFiles);
 
-    if (res.success) {
-      // ✅ แสดง preview (local)
-      const newPreviews = selected.map((f, i) => ({
-        localUrl: URL.createObjectURL(f),
-        path: res.urls?.[i],
-      }));
-      previewUrls.value.push(...newPreviews);
+  // Reset input
+  input.value = "";
+}
 
-      // ✅ เก็บ URL จริงจากเซิร์ฟเวอร์
-      if (res.urls[0]) {
-        const newImages = res.urls.map((url) => ({ image_url: url }));
-        form.value.images.push(...newImages);
+/** ลบไฟล์ที่เลือก (ก่อนอัปโหลด) */
+function removeSelectedFile(index: number) {
+  // Revoke URL เพื่อไม่ให้ memory leak
+  if (selectedFiles.value && selectedFiles.value[index]) {
+    URL.revokeObjectURL(selectedFiles.value[index].preview);
+  }
+  selectedFiles.value.splice(index, 1);
 
-        form.value.image_url = res.urls[0];
-      }
-    }
-  } catch (err) {
-    console.error("❌ Upload failed:", err);
-    alert("อัปโหลดรูปภาพไม่สำเร็จ");
+  // Adjust cover index if needed
+  if (selectedCoverIndex.value >= selectedFiles.value.length) {
+    selectedCoverIndex.value = Math.max(0, selectedFiles.value.length - 1);
   }
 }
 
-/** ลบรูปภาพ */
-async function removeImage(index: number) {
-  const image = form.value.images[index];
-  if (!image) return;
-  const imageUrl = typeof image === "string" ? image : image.image_url;
-
-  // ถ้ามี URL จริง (ไฟล์ที่อัปโหลดแล้ว)
-  if (imageUrl && imageUrl.startsWith("/uploads/")) {
-    try {
-      const res = await del(`/api/upload?url=${encodeURIComponent(imageUrl)}`);
-    } catch (err) {
-      console.error("❌ ลบรูปจาก server ไม่สำเร็จ:", err);
-    }
+/** บันทึกสินค้า + อัปโหลดรูป */
+async function submitProduct() {
+  if (!form.value.name || !form.value.brand_id || !form.value.category_id) {
+    toast.add({
+      title: "Required Field",
+      description: "กรุณากรอกข้อมูลให้ครบถ้วน.",
+      color: "error",
+    });
+    return;
   }
 
-  // ✅ ลบออกจาก state/UI
-  previewUrls.value.splice(index, 1);
-  form.value.images.splice(index, 1);
-  if (previewUrls.value.length > 0 && previewUrls.value[0]?.path) {
-    form.value.image_url = previewUrls.value[0].path;
+  uploading.value = true;
+
+  try {
+    loading.show("กำลังลบสินค้า...");
+    let uploadedUrls: string[] = [];
+
+    // อัปโหลดรูปภาพ (ถ้ามี)
+    if (selectedFiles.value.length > 0) {
+      const formData = new FormData();
+
+      // เรียงลำดับให้รูปปกอยู่ตำแหน่งแรก
+      const sortedFiles = [...selectedFiles.value];
+      if (selectedCoverIndex.value > 0) {
+        const coverFile: any = sortedFiles.splice(
+          selectedCoverIndex.value,
+          1
+        )[0];
+        sortedFiles.unshift(coverFile);
+      }
+
+      sortedFiles.forEach((item) => formData.append("file", item.file));
+
+      const uploadRes: any = await post<{ success: boolean; urls: string[] }>(
+        "/api/upload?type=product",
+        formData
+      );
+      // const uploadRes = await $fetch<{ success: boolean; urls: string[] }>(
+      //   "/api/upload?type=product",
+      //   {
+      //     method: "POST",
+      //     body: formData,
+      //     headers: {
+      //       Authorization: `Bearer ${auth.token}`,
+      //     },
+      //   }
+      // );
+
+      if (uploadRes.success && uploadRes.urls) {
+        uploadedUrls = uploadRes.urls;
+      }
+    }
+
+    // ตั้งค่า image_url และ images
+    if (uploadedUrls.length > 0) {
+      form.value.image_url = uploadedUrls[0]; // รูปปก
+      form.value.images = uploadedUrls.map((url) => ({ image_url: url }));
+    }
+
+    // บันทึกสินค้า
+
+    const res: any = await post("/api/products", form.value);
+    // const res = await $fetch("/api/products", {
+    //   method: "POST",
+    //   body: form.value,
+    //   headers: {
+    //     Authorization: `Bearer ${auth.token}`,
+    //   },
+    // });
+
+    // Reset form
+    form.value = {
+      brand_id: "",
+      category_id: "",
+      name: "",
+      part_number: "",
+      price: 0,
+      image_url: "",
+      datasheet_url: "",
+      description: "",
+      attributes: [],
+      images: [],
+      status: "active",
+      best_selling: 1,
+    };
+
+    // Clear selected files
+    selectedFiles.value.forEach((item) => URL.revokeObjectURL(item.preview));
+    selectedFiles.value = [];
+    selectedCoverIndex.value = 0;
+
+    await product.refreshProducts();
+    loading.hide();
+
+    toast.add({
+      title: "Success",
+      description: "เพิ่มสินค้าเรียบร้อยแล้ว.",
+      color: "success",
+    });
+  } catch (err: any) {
+    console.error(err);
+    toast.add({
+      title: "Fail to Add Product",
+      description: "เกิดข้อผิดพลาดในการเพิ่มสินค้า.",
+      color: "error",
+    });
+  } finally {
+    uploading.value = false;
   }
 }
 </script>
 
-<style scoped></style>
+<style scoped>
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+</style>

@@ -4,14 +4,7 @@
       <div class="text-center font-black text-5xl">
         IT Supply And Consulting
       </div>
-      <div>
-        <p class="text-center">บริษัท ไอทีซัพพลาย แอนด์ คอนซัลติ้ง จำกัด</p>
-        <p class="text-center">
-          ก่อตั้งขึ้นตั้งแต่ปี พ.ศ. 2548
-          โดยทีมงานผู้เชี่ยวชาญด้านระบบคอมพิวเตอร์และอุปกรณ์ไอที
-          ที่มีประสบการณ์ยาวนานกว่า 20 ปีในวงการเทคโนโลยีสารสนเทศ
-        </p>
-      </div>
+
       <div
         @click="navigateTo('products')"
         class="bg-mred px-5 py-3 rounded-full text-white items-center flex gap-1 cursor-pointer"
@@ -160,8 +153,8 @@
           View All
         </div>
       </div>
-      <div>
-        <ProductGrid :products="allProduct" />
+      <div v-if="randomProducts">
+        <ProductGrid :products="randomProducts" />
       </div>
     </div>
   </div>
@@ -177,6 +170,13 @@ import { useProductStore } from "~/store/useProduct";
 
 const { post, del, get } = useApi();
 const product = useProductStore();
+const randomProducts = computed(() =>
+  (allProduct.value ?? [])
+    .slice()
+    .sort(() => Math.random() - 0.5)
+    .slice(0, 8)
+);
+
 
 const allProduct = ref();
 const maxProduct = ref();

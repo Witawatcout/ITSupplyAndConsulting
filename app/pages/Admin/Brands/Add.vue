@@ -1,25 +1,20 @@
 <template>
-  <div class="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 py-12 px-4">
+  <div
+    class="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 py-12 px-4"
+  >
     <div class="max-w-5xl mx-auto">
       <!-- Header Section -->
       <div class="bg-white rounded-2xl shadow-lg p-8 mb-8">
         <div class="flex items-center gap-3 mb-6">
-          <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center">
+          <div
+            class="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center"
+          >
             <span class="text-2xl">🏷️</span>
           </div>
           <div>
             <h1 class="text-3xl font-bold text-gray-800">จัดการแบรนด์</h1>
             <p class="text-gray-500 text-sm mt-1">เพิ่มและจัดการแบรนด์สินค้า</p>
           </div>
-        </div>
-
-        <!-- Success/Error Message -->
-        <div
-          v-if="message"
-          class="mb-6 p-4 rounded-xl bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 text-green-700 flex items-center gap-3"
-        >
-          <span class="text-xl">✅</span>
-          <span class="font-medium">{{ message }}</span>
         </div>
 
         <!-- Form Section -->
@@ -46,7 +41,9 @@
               </label>
               <div class="flex flex-col md:flex-row gap-6">
                 <div class="flex-1">
-                  <div class="border-2 border-dashed border-gray-300 rounded-xl p-6 hover:border-blue-400 transition-all cursor-pointer bg-gray-50 hover:bg-blue-50">
+                  <div
+                    class="border-2 border-dashed border-gray-300 rounded-xl p-6 hover:border-blue-400 transition-all cursor-pointer bg-gray-50 hover:bg-blue-50"
+                  >
                     <input
                       type="file"
                       accept="image/*"
@@ -54,9 +51,14 @@
                       class="hidden"
                       id="logo-upload"
                     />
-                    <label for="logo-upload" class="cursor-pointer block text-center">
+                    <label
+                      for="logo-upload"
+                      class="cursor-pointer block text-center"
+                    >
                       <div class="text-4xl mb-2">📸</div>
-                      <p class="text-gray-600 font-medium">คลิกเพื่ออัปโหลดโลโก้</p>
+                      <p class="text-gray-600 font-medium">
+                        คลิกเพื่ออัปโหลดโลโก้
+                      </p>
                     </label>
                   </div>
                 </div>
@@ -64,7 +66,9 @@
                 <!-- Preview -->
                 <div v-if="previewUrl" class="flex items-center justify-center">
                   <div class="relative">
-                    <div class="w-32 h-32 border-2 border-gray-200 rounded-xl overflow-hidden shadow-md bg-white p-2">
+                    <div
+                      class="w-32 h-32 border-2 border-gray-200 rounded-xl overflow-hidden shadow-md bg-white p-2"
+                    >
                       <img
                         :src="previewUrl"
                         alt="Logo Preview"
@@ -89,13 +93,8 @@
             <button
               type="submit"
               class="w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-600 hover:to-blue-700 rounded-xl py-4 text-lg font-semibold shadow-lg hover:shadow-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-              :disabled="loading"
             >
-              <span v-if="loading" class="flex items-center justify-center gap-2">
-                <span class="animate-spin">⏳</span>
-                <span>กำลังบันทึก...</span>
-              </span>
-              <span v-else class="flex items-center justify-center gap-2">
+              <span class="flex items-center justify-center gap-2">
                 <span>➕</span>
                 <span>เพิ่มแบรนด์</span>
               </span>
@@ -106,12 +105,16 @@
 
       <!-- Brand List Section -->
       <div class="bg-white rounded-2xl shadow-lg p-8">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+        <div
+          class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6"
+        >
           <div>
-            <h2 class="text-2xl font-bold text-gray-800">รายการแบรนด์ทั้งหมด</h2>
+            <h2 class="text-2xl font-bold text-gray-800">
+              รายการแบรนด์ทั้งหมด
+            </h2>
             <p class="text-gray-500 text-sm mt-1">{{ brands.length }} แบรนด์</p>
           </div>
-          
+
           <!-- Search -->
           <div class="relative">
             <input
@@ -121,7 +124,10 @@
               placeholder="🔍 ค้นหาแบรนด์..."
               class="border-2 border-gray-200 px-4 py-3 pr-10 rounded-xl w-full md:w-72 focus:outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100 transition-all"
             />
-            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400">🔍</span>
+            <span
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400"
+              >🔍</span
+            >
           </div>
         </div>
 
@@ -130,10 +136,26 @@
           <table class="w-full">
             <thead class="bg-gradient-to-r from-gray-50 to-gray-100">
               <tr>
-                <th class="p-4 text-left text-sm font-semibold text-gray-700 border-b">#</th>
-                <th class="p-4 text-left text-sm font-semibold text-gray-700 border-b">โลโก้</th>
-                <th class="p-4 text-left text-sm font-semibold text-gray-700 border-b">ชื่อแบรนด์</th>
-                <th class="p-4 text-center text-sm font-semibold text-gray-700 border-b">การจัดการ</th>
+                <th
+                  class="p-4 text-left text-sm font-semibold text-gray-700 border-b"
+                >
+                  #
+                </th>
+                <th
+                  class="p-4 text-left text-sm font-semibold text-gray-700 border-b"
+                >
+                  โลโก้
+                </th>
+                <th
+                  class="p-4 text-left text-sm font-semibold text-gray-700 border-b"
+                >
+                  ชื่อแบรนด์
+                </th>
+                <th
+                  class="p-4 text-center text-sm font-semibold text-gray-700 border-b"
+                >
+                  การจัดการ
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -144,7 +166,9 @@
               >
                 <td class="p-4 text-gray-600 font-medium">{{ i + 1 }}</td>
                 <td class="p-4">
-                  <div class="w-16 h-16 bg-gray-50 rounded-lg border border-gray-200 flex items-center justify-center overflow-hidden p-2">
+                  <div
+                    class="w-16 h-16 bg-gray-50 rounded-lg border border-gray-200 flex items-center justify-center overflow-hidden p-2"
+                  >
                     <img
                       v-if="b.logo_url"
                       :src="b.logo_url"
@@ -171,8 +195,12 @@
                 <td colspan="4" class="text-center py-12">
                   <div class="flex flex-col items-center gap-3">
                     <span class="text-6xl">📦</span>
-                    <p class="text-gray-500 font-medium">ยังไม่มีข้อมูลแบรนด์</p>
-                    <p class="text-gray-400 text-sm">เพิ่มแบรนด์แรกของคุณเลย!</p>
+                    <p class="text-gray-500 font-medium">
+                      ยังไม่มีข้อมูลแบรนด์
+                    </p>
+                    <p class="text-gray-400 text-sm">
+                      เพิ่มแบรนด์แรกของคุณเลย!
+                    </p>
                   </div>
                 </td>
               </tr>
@@ -187,11 +215,12 @@
 <script setup lang="ts">
 import { ref, onMounted } from "vue";
 import { useAuthStore } from "@/store/auth";
+import { useLoadingStore } from "~/store/useLoadingStore";
 const { post, del } = useApi();
+const loading = useLoadingStore();
+const toast = useToast();
 
 const auth = useAuthStore();
-const loading = ref(false);
-const message = ref("");
 const previewUrl = ref<string | null>(null);
 const file = ref<File | null | undefined>(null);
 const brands = ref<
@@ -216,7 +245,7 @@ async function fetchBrands() {
 const onFileChange = (e: Event) => {
   const input = e.target as HTMLInputElement;
   if (!input.files?.length) return;
-  const f = input.files[0];
+  const f: any = input.files[0];
   file.value = f;
   previewUrl.value = URL.createObjectURL(f);
 };
@@ -225,8 +254,8 @@ const onFileChange = (e: Event) => {
 const clearPreview = () => {
   previewUrl.value = null;
   file.value = null;
-  const input = document.getElementById('logo-upload') as HTMLInputElement;
-  if (input) input.value = '';
+  const input = document.getElementById("logo-upload") as HTMLInputElement;
+  if (input) input.value = "";
 };
 
 /** 🔹 เพิ่มแบรนด์ */
@@ -236,10 +265,8 @@ const submitBrand = async () => {
     return;
   }
 
-  loading.value = true;
-  message.value = "";
-  
   try {
+    loading.show();
     let uploadedLogo = "";
 
     if (file.value) {
@@ -265,30 +292,36 @@ const submitBrand = async () => {
     });
 
     if (res.success) {
-      message.value = "เพิ่มแบรนด์เรียบร้อยแล้ว";
+      toast.add({
+        title: "Success",
+        description: "เพิ่มแบรนด์เรียบร้อยแล้ว.",
+        color: "success",
+      });
       form.value = { name: "", logo_url: "" };
       clearPreview();
       await fetchBrands();
-      
-      // Clear message after 3 seconds
-      setTimeout(() => {
-        message.value = "";
-      }, 3000);
+
+      loading.hide();
     }
   } catch (err: any) {
     console.error(err);
-    message.value =
-      "เกิดข้อผิดพลาด: " + (err?.data?.statusMessage || err.message);
+
+    toast.add({
+      title: "Fail",
+      description: "เกิดข้อผิดพลาด.",
+      color: "error",
+    });
   } finally {
-    loading.value = false;
   }
 };
 
 /** 🔹 ลบแบรนด์ */
 async function deleteBrand(item: any) {
-  if (!confirm(`ต้องการลบแบรนด์ "${item.name}" จริงหรือไม่?`)) return;
-  
+  if (!confirm(`ต้องการลบแบรนด์ "${item.name}" หรือไม่?`)) return;
+
   try {
+    loading.show();
+
     if (item.logo_url) {
       await del(`/api/upload?url=${encodeURIComponent(item.logo_url)}`);
     }
@@ -299,16 +332,21 @@ async function deleteBrand(item: any) {
         Authorization: `Bearer ${auth.token}`,
       },
     });
-    
-    message.value = `ลบแบรนด์ "${item.name}" เรียบร้อยแล้ว`;
+
     await fetchBrands();
-    
-    setTimeout(() => {
-      message.value = "";
-    }, 3000);
+    loading.hide();
+    toast.add({
+      title: "Success",
+      description: "ลบแบรนด์เรียบร้อยแล้ว.",
+      color: "success",
+    });
   } catch (err) {
     console.error("❌ ลบแบรนด์ไม่สำเร็จ:", err);
-    alert("ลบแบรนด์ไม่สำเร็จ");
+    toast.add({
+      title: "Fail",
+      description: "ลบแบรนด์ไม่สำเร็จ.",
+      color: "error",
+    });
   }
 }
 
