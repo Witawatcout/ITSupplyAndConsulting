@@ -88,11 +88,10 @@ watch(selectedItem, (val: any) => {
       <div class="hidden lg:flex ml-5">
         <UModal v-model:open="open">
           <UButton
-            label="ชื่อสินค้า / Part Number"
             color="neutral"
             variant="subtle"
             icon="i-lucide-search"
-            class="rounded-full px-3 py-2"
+            class=" px-3 py-2"
           />
 
           <template #content>
@@ -114,11 +113,10 @@ watch(selectedItem, (val: any) => {
       <UNavigationMenu :items="items" orientation="vertical" class="-mx-2.5" />
       <UModal v-model:open="open">
         <UButton
-          label="ชื่อสินค้า / Part Number"
           color="neutral"
           variant="subtle"
           icon="i-lucide-search"
-          class="w-full rounded-full px-3 py-2"
+          class=""
         />
 
         <template #content>

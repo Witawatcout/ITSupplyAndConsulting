@@ -4,7 +4,7 @@ import type { NavigationMenuItem } from "@nuxt/ui";
 
 // 👇 import หน้า component ที่จะใช้
 import AdminPage from "./AdminPage/index.vue";
-import AddProduct from "./Products/Add.vue";
+import AddProduct from "./Products/index.vue";
 import AddBrand from "./Brands/Add.vue";
 
 const items = computed<NavigationMenuItem[]>(() => [
@@ -13,7 +13,7 @@ const items = computed<NavigationMenuItem[]>(() => [
   { label: "Brand", key: "AddBrand", component: AddBrand },
 ]);
 
-const underlineActive: any = ref(items.value[0]);
+const underlineActive: any = ref(items.value[1]);
 
 const action = (item: NavigationMenuItem, e?: Event) => {
   if (item.onSelect) item.onSelect(e as Event);
