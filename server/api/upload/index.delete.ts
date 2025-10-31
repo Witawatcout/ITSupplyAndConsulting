@@ -19,7 +19,7 @@ export default defineEventHandler(async (event) => {
 
   const uploadRoot =
     config.envName === "prod"
-      ? path.resolve(".output/public/uploads")
+      ? path.resolve("../public/uploads")
       : path.resolve("public/uploads");
   const safePath = url.replace(/^\/uploads\//, ""); // product/filename.jpg
   const filePath = path.join(uploadRoot, safePath);

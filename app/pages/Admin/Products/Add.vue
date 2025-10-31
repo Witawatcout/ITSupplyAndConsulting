@@ -236,6 +236,7 @@
 <script setup lang="ts">
 import { ref, onMounted } from "vue";
 import { useAuthStore } from "@/store/auth";
+import { useProductStore } from "~/store/useProduct";
 
 const auth = useAuthStore();
 const { post, del } = useApi();
@@ -245,6 +246,7 @@ const categories = ref();
 const uploading = ref(false);
 const files = ref<File[]>([]);
 const previewUrls = ref<{ localUrl: string; path?: string }[]>([]);
+const product = useProductStore();
 
 const form = ref({
   brand_id: "",
@@ -294,6 +296,8 @@ async function submitProduct() {
     message.value = "✅ เพิ่มสินค้าเรียบร้อยแล้ว";
     console.log("Product Created:", res);
     form.value.name = "";
+    await product.fetchProducts();
+
   } catch (err: any) {
     console.error(err);
     message.value = "❌ เกิดข้อผิดพลาด: " + err?.data?.statusMessage;

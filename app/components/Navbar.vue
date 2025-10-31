@@ -56,6 +56,7 @@ watch(selectedItem, (val: any) => {
   if (val) {
     open.value = false;
     navigateTo(`/products/${val.slug}`);
+    selectedItem.value = null;
   }
 });
 </script>

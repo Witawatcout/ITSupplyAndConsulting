@@ -18,7 +18,7 @@ export default defineEventHandler(async (event) => {
   const uploadDir = path.resolve("public/uploads", safeType);
 
   // 🔥 ถ้าเป็น production ให้ชี้ไปที่ .output/public
-  const prodDir = path.resolve(".output/public/uploads", safeType);
+  const prodDir = path.resolve("../public/uploads", safeType);
   const finalDir = config.envName=== "prod" ? prodDir : uploadDir;
 
   await fs.mkdir(finalDir, { recursive: true });

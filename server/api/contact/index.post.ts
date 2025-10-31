@@ -3,13 +3,6 @@ import nodemailer, { TransportOptions } from "nodemailer";
 import { useRuntimeConfig } from "#imports";
 
 export default defineEventHandler(async (event) => {
-  const user = await requireAuth(event);
-  if (user.role !== "admin") {
-    throw createError({
-      statusCode: 403,
-      statusMessage: "Forbidden: Admin only",
-    });
-  }
   const config = useRuntimeConfig();
 
   const body = await readBody(event);
