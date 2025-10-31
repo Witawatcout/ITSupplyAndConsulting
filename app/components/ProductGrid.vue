@@ -2,6 +2,7 @@
 <template>
   <div
     class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"
+    v-if="products"
   >
     <NuxtLink
       v-for="(p, i) in products"
@@ -72,6 +73,6 @@ defineProps<{
     brand_name?: string;
     category_name?: string;
     best_selling?: number | boolean;
-  }>;
+  }> | undefined;
 }>();
 </script>

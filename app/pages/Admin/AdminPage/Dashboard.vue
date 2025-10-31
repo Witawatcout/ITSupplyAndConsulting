@@ -1,5 +1,6 @@
 <template>
-  <div class="p-8 space-y-10 bg-gradient-to-br from-gray-50 to-blue-50 min-h-screen container mx-auto" v-if="products">
+  <div class="p-8 space-y-10 bg-gradient-to-br from-gray-50 to-blue-50 min-h-screen container mx-auto">
+  <template v-if="products&& brands && categories">
     <!-- สรุปจำนวนสินค้า -->
     <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
       <UCard class="text-center p-6 bg-gradient-to-br from-blue-500 to-blue-600 text-white shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
@@ -115,7 +116,10 @@
         </li>
       </ul>
     </UCard>
+  </template>
+
   </div>
+  
 </template>
 
 <script setup lang="ts">

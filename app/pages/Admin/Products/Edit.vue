@@ -285,7 +285,7 @@ const previewUrls = ref<{ localUrl: string; path?: string }[]>([]);
 const product = useProductStore();
 
 const prop = defineProps({
-  productData: Object,
+  productData: Object||undefined,
 });
 const form: any = ref();
 
