@@ -13,7 +13,7 @@ const items = computed<NavigationMenuItem[]>(() => [
   { label: "Brand", key: "AddBrand", component: AddBrand },
 ]);
 
-const underlineActive: any = ref(items.value[1]);
+const underlineActive: any = ref(items.value[0]);
 
 const action = (item: NavigationMenuItem, e?: Event) => {
   if (item.onSelect) item.onSelect(e as Event);

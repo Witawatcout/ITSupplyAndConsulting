@@ -1,5 +1,5 @@
 <template>
-  <div class="p-8 space-y-10 bg-gradient-to-br from-gray-50 to-blue-50 min-h-screen">
+  <div class="p-8 space-y-10 bg-gradient-to-br from-gray-50 to-blue-50 min-h-screen container mx-auto" v-if="products">
     <!-- สรุปจำนวนสินค้า -->
     <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
       <UCard class="text-center p-6 bg-gradient-to-br from-blue-500 to-blue-600 text-white shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
@@ -133,189 +133,19 @@ import {
 
 ChartJS.register(ArcElement, BarElement, CategoryScale, LinearScale, Tooltip, Legend, Title);
 
-const products: any = ref([
-  {
-    id: 9,
-    brand_id: 11,
-    category_id: 5,
-    name: "susma7",
-    slug: "dell-pro-14-pc14250-jade-1760295566967",
-    part_number: "SNSPC1425012",
-    price: "42000.00",
-    image_url: "/uploads/product/image_490887947_6_20251013_015924.jpg",
-    datasheet_url: "",
-    description:
-      "Essential performance in a modern new design\nA 14-inch AI-enabled PC with an optional integrated AI chip, exceptional battery life, an Intel® Core™ Ultra processor, and a sleek, modular design for enhanced durability.",
-    status: "inactive",
-    best_selling: 1,
-    created_at: "2025-10-12T18:59:26.000Z",
-    updated_at: "2025-10-31T12:08:44.000Z",
-    brand_name: "Dell",
-    category_name: "Notebook-Com",
-  },
-  {
-    id: 8,
-    brand_id: 11,
-    category_id: 5,
-    name: "Dell Pro 14 PC14250 (Jade)",
-    slug: "dell-pro-14-pc14250-jade",
-    part_number: "SNSPC1425009",
-    price: "32900.00",
-    image_url: "/uploads/product/image_490887947_3_20251013_015604.jpg",
-    datasheet_url: "",
-    description:
-      "Essential performance in a modern new design A 14-inch AI-enabled PC with an optional integrated AI chip, exceptional battery life, an Intel® Core™ Ultra processor, and a sleek, modular design for enhanced durability.",
-    status: "inactive",
-    best_selling: 1,
-    created_at: "2025-10-12T18:56:10.000Z",
-    updated_at: "2025-10-31T12:08:44.000Z",
-    brand_name: "Dell",
-    category_name: "Notebook-Com",
-  },
-  {
-    id: 7,
-    brand_id: 11,
-    category_id: 4,
-    name: "Dell Pro Tower QCT1250",
-    slug: "dell-pro-tower-qct1250",
-    part_number: "SNSQCT125010",
-    price: "27900.00",
-    image_url: "/uploads/product/image_1470531933_4_20251013_015226.jpg",
-    datasheet_url: "",
-    description:
-      "This space-saving, high-performance desktop looks as good as it performs, featuring a sleek design with improved cooling. You can choose a configuration with a 14th Gen Intel® Core™ processor or upgrade to an AI PC with a Neural Processing Unit (NPU) powered by an Intel® Core™ Ultra (2nd Series) processor for enhanced AI performance.",
-    status: "inactive",
-    best_selling: 0,
-    created_at: "2025-10-12T18:52:30.000Z",
-    updated_at: "2025-10-31T12:08:44.000Z",
-    brand_name: "Dell",
-    category_name: "PC-Com",
-  },
-  {
-    id: 6,
-    brand_id: 11,
-    category_id: 4,
-    name: "Dell Pro Slim QCS1250",
-    slug: "dell-pro-slim-qcs1250",
-    part_number: "SNSQCS125006",
-    price: "25900.00",
-    image_url: "/uploads/product/image_1470531933_0_20251013_014913.jpg",
-    datasheet_url:
-      "https://www.delltechnologies.com/asset/en-us/products/desktops-and-all-in-ones/technical-support/dell-pro-slim-product-brochure-intel.pdf",
-    description:
-      "Experience the perfect blend of form and function with Dell Pro Slim desktops. These professional-grade PCs feature optional modules and a space-saving, tool-less chassis design for effortless expandability. Boost productivity with Intel® Core™ (14th Gen) processors, or take it to the next level with Intel® Core™ Ultra (Series 2) processors for advanced AI-enhanced capabilities.",
-    status: "active",
-    best_selling: 1,
-    created_at: "2025-10-12T18:49:18.000Z",
-    updated_at: "2025-10-31T12:08:13.000Z",
-    brand_name: "Dell",
-    category_name: "PC-Com",
-  },
-  {
-    id: 5,
-    brand_id: 11,
-    category_id: 3,
-    name: "Dell Pro Max Tower T2 FCT2250",
-    slug: "dell-pro-max-tower-t2-fct2250",
-    part_number: "SNSFCT225001",
-    price: "50800.00",
-    image_url: "/uploads/product/image_1470531933_3_20251013_014429.jpg",
-    datasheet_url:
-      "https://www.delltechnologies.com/asset/en-us/products/workstations/technical-support/dell-pro-max-tower-t2-spec-sheet.pdf",
-    description:
-      "Features Intel® Core™ Ultra processors with a dedicated NPU, allowing apps using AI to run faster and smoother.",
-    status: "active",
-    best_selling: 0,
-    created_at: "2025-10-12T18:44:53.000Z",
-    updated_at: "2025-10-31T12:08:13.000Z",
-    brand_name: "Dell",
-    category_name: "Workstation",
-  },
-  {
-    id: 4,
-    brand_id: 11,
-    category_id: 3,
-    name: "Dell Pro Max Slim FCS1250",
-    slug: "dell-pro-max-slim-fcs1250",
-    part_number: "SNSFCS125001",
-    price: "48500.00",
-    image_url: "/uploads/product/image_623105802_4_20251013_013708.jpg",
-    datasheet_url:
-      "https://www.delltechnologies.com/asset/en-us/products/workstations/technical-support/dell-pro-max-slim-spec-sheet.pdf",
-    description:
-      "Features Intel® Core™ Ultra processors with a dedicated NPU, allowing apps using AI to run faster and smoother.",
-    status: "active",
-    best_selling: 1,
-    created_at: "2025-10-12T18:39:56.000Z",
-    updated_at: "2025-10-31T12:08:13.000Z",
-    brand_name: "Dell",
-    category_name: "Workstation",
-  },
-  {
-    id: 3,
-    brand_id: 11,
-    category_id: 1,
-    name: "Dell PowerEdge T560 Tower Server (2Socket)",
-    slug: "dell-poweredge-t560-tower-server-2socket",
-    part_number: "SNST5603",
-    price: "157000.00",
-    image_url: "/uploads/product/image_2099908491_30_20251012_182527.jpg",
-    datasheet_url: "",
-    description:
-      "A purpose-built office-friendly server, maximizing next-gen technologies with GPU options to achieve enterprise-level performance.",
-    status: "active",
-    best_selling: 0,
-    created_at: "2025-10-12T11:25:35.000Z",
-    updated_at: "2025-10-31T12:08:13.000Z",
-    brand_name: "Dell",
-    category_name: "Server",
-  },
-  {
-    id: 2,
-    brand_id: 11,
-    category_id: 1,
-    name: "Dell PowerEdge R260 Rack Server (1Socket)",
-    slug: "dell-poweredge-r260-rack-server-1socket",
-    part_number: "SNSR2605",
-    price: "79500.00",
-    image_url: "/uploads/product/image_2099908491_0_20251012_181627.jpg",
-    datasheet_url:
-      "https://www.delltechnologies.com/asset/en-my/products/servers/technical-support/poweredge-r260-spec-sheet.pdf",
-    description:
-      "The R260 is a newly designed short-depth 1-socket rack server\ntailored for SMB and Near-Edge customers, offering the power\nand flexibility to keep them at the forefront of technology.",
-    status: "active",
-    best_selling: 1,
-    created_at: "2025-10-12T11:21:12.000Z",
-    updated_at: "2025-10-31T12:08:13.000Z",
-    brand_name: "Dell",
-    category_name: "Server",
-  },
-]);
-const brands: any = ref([
-  {
-    id: 11,
-    name: "Dell",
-    slug: "dell",
-    logo_url: "/uploads/brand/Dell_Logo.svg_20251012_171959.png",
-  },
-]);
-const categories: any = ref([
-  { id: 5, name: "Notebook-Com", slug: "notebook-com" },
-  { id: 4, name: "PC-Com", slug: "pc-com" },
-  { id: 1, name: "Server", slug: "server" },
-  { id: 8, name: "susma", slug: "susma" },
-  { id: 3, name: "Workstation", slug: "workstation" },
-]);
+const products: any = ref();
+const brands: any = ref();
+const categories: any = ref();
 
 // โหลดข้อมูล
 onMounted(async () => {
-  // const pRes = await $fetch("/api/products");
-  // const bRes = await $fetch("/api/brands");
-  // const cRes = await $fetch("/api/categories");
+  const pRes = await $fetch("/api/products");
+  const bRes = await $fetch("/api/brands");
+  const cRes = await $fetch("/api/categories");
 
-  // products.value = pRes.products;
-  // brands.value = bRes.brands;
-  // categories.value = cRes.categories;
+  products.value = pRes.products;
+  brands.value = bRes.brands;
+  categories.value = cRes.categories;
 });
 
 // ค่าคำนวณ
