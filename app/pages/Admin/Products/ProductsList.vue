@@ -344,8 +344,8 @@ function getDropdownActions(data: any): DropdownMenuItem[][] {
 const deleteSelected = async (selectedRows: any) => {
   try {
     const userResponse = confirm("ต้องการที่จะลบใช่หรือมั้ย");
-    loading.show()
     if(!userResponse) return
+    loading.show()
     const res: any = await del("/api/products", selectedRows);
     await product.refreshProducts();
     toast.add({
