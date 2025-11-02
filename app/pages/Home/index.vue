@@ -186,7 +186,7 @@ const bestSellingProduct = ref();
 onMounted(async () => {
   await product.fetchProducts();
 
-  allProduct.value = product.products;
+  allProduct.value = product.products.filter((item) => item.status === "active");
   maxProduct.value = allProduct.value
     .sort(() => Math.random() - 0.5)
     .slice(0, 8);

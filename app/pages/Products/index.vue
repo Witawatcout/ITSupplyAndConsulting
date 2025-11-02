@@ -86,6 +86,7 @@ onMounted(async () => {
     await product.fetchProducts();
 
     allProduct.value = product.products;
+    allProduct.value = allProduct.value.filter((item) => item.status === "active")
 
     // ดึงรายชื่อแบรนด์และหมวดจากข้อมูลสินค้าโดยตรง
     brands.value = ["All", ...new Set(product.products.map((p) => p.brand_name))];
