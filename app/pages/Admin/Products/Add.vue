@@ -163,7 +163,7 @@
                   v-model="form.datasheet_url"
                   type="text"
                   class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:border-purple-400 focus:ring-4 focus:ring-purple-100 transition-all"
-                  placeholder="/uploads/pdf/file.pdf"
+                  placeholder="https://www.cisco.com"
                 />
               </div>
             </div>
@@ -352,6 +352,17 @@
                   <option value="inactive">⏸️ ปิดใช้งาน</option>
                 </select>
               </div>
+
+              <div>
+                <label class="block mb-2 font-semibold text-gray-700 text-sm">
+                  Note สินค้า
+                </label>
+                <input
+                  v-model="form.note"
+                  class="md:col-span-4 w-full border-2 border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:border-amber-400 focus:ring-4 focus:ring-amber-100 transition-all"
+                  placeholder="สินค้ามีในสต๊อก, กรุณาตรวจสอบสินค้าก่อนสั่งซื้อ"
+                />
+              </div>
             </div>
           </div>
 
@@ -411,6 +422,7 @@ const form: any = ref({
   images: [] as { image_url: string }[],
   status: "active",
   best_selling: 1,
+  note: "",
 });
 
 const updateCate = async () => {
@@ -476,7 +488,7 @@ async function submitProduct() {
   uploading.value = true;
 
   try {
-    loading.show("กำลังลบสินค้า...");
+    loading.show("กำลังเพิ่มสินค้า...");
     let uploadedUrls: string[] = [];
 
     // อัปโหลดรูปภาพ (ถ้ามี)
@@ -546,6 +558,7 @@ async function submitProduct() {
       images: [],
       status: "active",
       best_selling: 1,
+      note:""
     };
 
     // Clear selected files

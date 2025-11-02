@@ -30,12 +30,23 @@
           <h1
             class="text-xl sm:text-2xl lg:text-3xl font-bold text-gray-900 leading-snug"
           >
-            {{ product.name }}
+            {{ product.name }} <br>
           </h1>
 
-          <div class="flex flex-wrap justify-center lg:justify-start gap-2">
+          <h2 class="text-gray-500">
+            รหัสสินค้า : {{ product.part_number }}
+          
+          </h2>
+
+          <div class="flex flex-wrap justify-between gap-2 ">
+            <div class="flex gap-2 justify-center lg:justify-start">
             <UBadge color="primary">{{ product.brand_name }}</UBadge>
             <UBadge color="secondary">{{ product.category_name }}</UBadge>
+            </div>
+            <template v-if="product.note !== ''">
+            <UBadge color="warning">{{ product.note }}</UBadge>
+            </template>
+
           </div>
 
           <p

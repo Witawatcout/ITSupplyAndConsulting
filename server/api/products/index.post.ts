@@ -14,6 +14,7 @@ interface ProductBody {
   images?: { image_url: string }[];
   status: string;
   best_selling?: number;
+  note?: string;
 }
 
 export default defineEventHandler(async (event) => {
@@ -33,9 +34,7 @@ export default defineEventHandler(async (event) => {
     .replace(/[^a-z0-9-]/g, "");
 
   // 🔍 ตรวจว่ามี slug นี้อยู่แล้วหรือยัง
-  const exists = await query(`SELECT id FROM products WHERE slug = ?`, [
-    slug,
-  ]);
+  const exists = await query(`SELECT id FROM products WHERE slug = ?`, [slug]);
 
   if (exists.length > 0) {
     // ถ้ามีอยู่แล้ว ให้เพิ่ม suffix ให้ไม่ซ้ำ
@@ -43,8 +42,9 @@ export default defineEventHandler(async (event) => {
   }
 
   const insertProduct = await query(
-    `INSERT INTO products (brand_id, category_id, name, part_number, price, image_url, datasheet_url, description,status,best_selling,slug)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?,?,?,?)`,
+    `INSERT INTO products 
+   (brand_id, category_id, name, part_number, price, image_url, datasheet_url, description, status, best_selling, slug, note)
+   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     [
       body.brand_id,
       body.category_id,
@@ -57,6 +57,7 @@ export default defineEventHandler(async (event) => {
       body.status,
       body.best_selling,
       slug,
+      body.note ?? "", // ✅ ค่า default ค่าว่าง
     ]
   );
 
