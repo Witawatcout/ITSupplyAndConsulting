@@ -336,6 +336,16 @@ function getDropdownActions(data: any): DropdownMenuItem[][] {
         label: "Delete",
         icon: "i-lucide-trash",
         color: "error",
+        onSelect() {
+          deleteSelected([
+            {
+              original: {
+                id: data.id,
+                image_url: data.image_url,
+              },
+            },
+          ]);
+        },
       },
     ],
   ];
@@ -344,8 +354,8 @@ function getDropdownActions(data: any): DropdownMenuItem[][] {
 const deleteSelected = async (selectedRows: any) => {
   try {
     const userResponse = confirm("ต้องการที่จะลบใช่หรือมั้ย");
-    if(!userResponse) return
-    loading.show()
+    if (!userResponse) return;
+    loading.show();
     const res: any = await del("/api/products", selectedRows);
     await product.refreshProducts();
     toast.add({
@@ -358,7 +368,7 @@ const deleteSelected = async (selectedRows: any) => {
     if (table.value) {
       table.value.tableApi.resetRowSelection();
     }
-    loading.hide()
+    loading.hide();
   } catch {
     toast.add({
       title: "Fail!",
