@@ -19,12 +19,12 @@
             class="inline-flex items-center"
           >
             <span class="text-xl font-bold tracking-wide text-mred uppercase"
-              >IT Supply And Consulting Co.</span
+              >IT Supply And Consulting Co., LTD</span
             >
           </a>
           <div class="mt-4 lg:max-w-sm">
             <p class="text-sm text-gray-400">
-              บ.ไอที ซัพพลาย แอนด์ คอนซัลติ้ง จก. ที่อยู่156/6 ซ.สยามรัตนา
+              บ.ไอที ซัพพลาย แอนด์ คอนซัลติ้ง จก. <br> ที่อยู่ 156/6 ซ.สยามรัตนา
               ถ.ประชาราษฎร์บำเพ็ญ แขวงห้วยขวาง เขตห้วยขวาง กรุงเทพฯ 10320 โทร.
               02 277 5820
             </p>
@@ -220,8 +220,7 @@
         class="flex flex-col justify-between pt-5 pb-10 border-t sm:flex-row"
       >
         <p class="text-sm text-gray-600">
-          © Copyright {{ new Date().getFullYear() }} IT Supply And Consulting
-          Co.
+          © Copyright {{ new Date().getFullYear() }} IT Supply And Consulting Co., LTD
         </p>
         <!-- <div class="flex items-center mt-4 space-x-4 sm:mt-0">
         <a href="/" class="text-gray-500 transition-colors duration-300 hover:text-deep-purple-accent-400">

@@ -391,7 +391,6 @@ onMounted(async () => {
   try {
     await product.fetchProducts();
 
-    console.log(allProduct.value);
 
     brands.value = [
       "All",
