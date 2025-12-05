@@ -1,39 +1,64 @@
 <template>
-  <div class="min-h-screen bg-gradient-to-br from-gray-50 via-blue-50 to-purple-50">
+  <div
+    class="min-h-screen bg-gradient-to-br from-gray-50 via-blue-50 to-purple-50"
+  >
     <!-- Hero Section with Gradient Background -->
     <div class="relative pt-24 pb-16 overflow-hidden">
       <!-- Animated Decorative Background Elements -->
       <div class="absolute inset-0 overflow-hidden pointer-events-none">
-        <div class="absolute -top-40 -right-40 w-96 h-96 bg-blue-400/20 rounded-full blur-3xl animate-float"></div>
-        <div class="absolute top-60 -left-40 w-96 h-96 bg-purple-400/20 rounded-full blur-3xl animate-float-delayed"></div>
-        <div class="absolute bottom-20 right-1/3 w-64 h-64 bg-pink-400/20 rounded-full blur-3xl animate-pulse-slow"></div>
+        <div
+          class="absolute -top-40 -right-40 w-96 h-96 bg-blue-400/20 rounded-full blur-3xl animate-float"
+        ></div>
+        <div
+          class="absolute top-60 -left-40 w-96 h-96 bg-purple-400/20 rounded-full blur-3xl animate-float-delayed"
+        ></div>
+        <div
+          class="absolute bottom-20 right-1/3 w-64 h-64 bg-pink-400/20 rounded-full blur-3xl animate-pulse-slow"
+        ></div>
       </div>
 
       <div class="container mx-auto px-4 relative z-10">
         <!-- Header Section -->
-        <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 mb-8 animate-slide-down">
+        <div
+          class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 mb-8 animate-slide-down"
+        >
           <!-- Title with Animation -->
           <div class="space-y-3">
             <div class="flex items-center gap-3">
-              <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center shadow-lg animate-bounce-in hover:scale-110 transition-transform duration-300">
+              <div
+                class="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center shadow-lg animate-bounce-in hover:scale-110 transition-transform duration-300"
+              >
                 <Icon name="mdi:package-variant" class="text-white text-2xl" />
               </div>
-              <h1 class="text-4xl font-bold bg-gradient-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent animate-fade-in">
+              <h1
+                class="text-4xl font-bold bg-gradient-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent animate-fade-in"
+              >
                 {{ titleText }}
               </h1>
             </div>
             <p class="text-gray-600 ml-15 animate-fade-in-delayed">
-              พบสินค้าทั้งหมด <span class="font-bold text-blue-600 animate-number-count">{{ filteredProducts.length }}</span> รายการ
+              พบสินค้าทั้งหมด
+              <span class="font-bold text-blue-600 animate-number-count">{{
+                filteredProducts.length
+              }}</span>
+              รายการ
             </p>
           </div>
 
           <!-- Filter Section with Glass Effect -->
-          <div class="flex flex-wrap gap-3 bg-white/80 backdrop-blur-md rounded-2xl p-4 shadow-xl border border-white/20 animate-slide-left hover:shadow-2xl transition-shadow duration-300">
+          <div
+            class="flex flex-wrap gap-3 bg-white/80 backdrop-blur-md rounded-2xl p-4 shadow-xl border border-white/20 animate-slide-left hover:shadow-2xl transition-shadow duration-300"
+          >
             <div class="flex items-center gap-2">
-              <Icon name="mdi:filter-variant" class="text-gray-500 text-xl animate-pulse" />
-              <span class="text-sm font-semibold text-gray-700">กรองสินค้า:</span>
+              <Icon
+                name="mdi:filter-variant"
+                class="text-gray-500 text-xl animate-pulse"
+              />
+              <span class="text-sm font-semibold text-gray-700"
+                >กรองสินค้า:</span
+              >
             </div>
-            
+
             <USelectMenu
               v-model="brandFilter"
               :items="brands"
@@ -43,7 +68,7 @@
               <template #label>
                 <span class="flex items-center gap-2">
                   <Icon name="mdi:tag" class="text-blue-500" />
-                  {{ brandFilter || 'แบรนด์ทั้งหมด' }}
+                  {{ brandFilter || "แบรนด์ทั้งหมด" }}
                 </span>
               </template>
             </USelectMenu>
@@ -57,7 +82,7 @@
               <template #label>
                 <span class="flex items-center gap-2">
                   <Icon name="mdi:folder" class="text-purple-500" />
-                  {{ categoryFilter || 'หมวดหมู่ทั้งหมด' }}
+                  {{ categoryFilter || "หมวดหมู่ทั้งหมด" }}
                 </span>
               </template>
             </USelectMenu>
@@ -73,8 +98,6 @@
             </button>
           </div>
         </div>
-
-    
       </div>
     </div>
 
@@ -86,17 +109,29 @@
         class="flex flex-col items-center justify-center py-32 animate-fade-in"
       >
         <div class="relative">
-          <div class="w-20 h-20 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin"></div>
-          <Icon name="mdi:package-variant" class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-blue-600 text-2xl animate-pulse" />
+          <div
+            class="w-20 h-20 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin"
+          ></div>
+          <Icon
+            name="mdi:package-variant"
+            class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-blue-600 text-2xl animate-pulse"
+          />
         </div>
-        <p class="mt-6 text-gray-600 font-medium animate-pulse">กำลังโหลดข้อมูลสินค้า...</p>
-        <p class="text-sm text-gray-400 mt-2 animate-fade-in-delayed">โปรดรอสักครู่</p>
+        <p class="mt-6 text-gray-600 font-medium animate-pulse">
+          กำลังโหลดข้อมูลสินค้า...
+        </p>
+        <p class="text-sm text-gray-400 mt-2 animate-fade-in-delayed">
+          โปรดรอสักครู่
+        </p>
       </div>
 
       <!-- Products Grid -->
       <div v-else class="animate-fade-in">
         <Transition name="products-grid" mode="out-in">
-          <ProductGrid :key="filteredProducts.length" :products="filteredProducts" />
+          <ProductGrid
+            :key="filteredProducts.length"
+            :products="filteredProducts"
+          />
         </Transition>
 
         <!-- Empty State -->
@@ -104,11 +139,20 @@
           v-if="!filteredProducts.length && !loading"
           class="flex flex-col items-center justify-center py-20 animate-scale-in"
         >
-          <div class="w-32 h-32 bg-gradient-to-br from-gray-100 to-gray-200 rounded-full flex items-center justify-center mb-6 animate-bounce-in">
-            <Icon name="mdi:package-variant-remove" class="text-6xl text-gray-400 animate-wiggle" />
+          <div
+            class="w-32 h-32 bg-gradient-to-br from-gray-100 to-gray-200 rounded-full flex items-center justify-center mb-6 animate-bounce-in"
+          >
+            <Icon
+              name="mdi:package-variant-remove"
+              class="text-6xl text-gray-400 animate-wiggle"
+            />
           </div>
-          <h3 class="text-2xl font-bold text-gray-700 mb-3 animate-fade-in">ไม่พบสินค้า</h3>
-          <p class="text-gray-500 mb-6 animate-fade-in-delayed">ไม่มีสินค้าที่ตรงกับเงื่อนไขการค้นหา</p>
+          <h3 class="text-2xl font-bold text-gray-700 mb-3 animate-fade-in">
+            ไม่พบสินค้า
+          </h3>
+          <p class="text-gray-500 mb-6 animate-fade-in-delayed">
+            ไม่มีสินค้าที่ตรงกับเงื่อนไขการค้นหา
+          </p>
           <button
             @click="clearFilters"
             class="px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-xl font-semibold shadow-lg hover:shadow-xl transition-all flex items-center gap-2 animate-scale-in hover:scale-110"
@@ -140,10 +184,23 @@ onMounted(async () => {
   try {
     await product.fetchProducts();
 
-    allProduct.value = product.products.filter((item) => item.status === "active");
+    allProduct.value = product.products.filter(
+      (item) => item.status === "active"
+    );
 
-    brands.value = ["All", ...new Set(product.products.map((p) => p.brand_name))];
-    categories.value = ["All", ...new Set(product.products.map((p) => p.category_name))];
+    brands.value = [
+      "All",
+      ...Array.from(new Set(product.products.map((p) => p.brand_name))).sort(
+        (a, b) => a.localeCompare(b, "th") // ← รองรับไทย–อังกฤษ
+      ),
+    ];
+
+    categories.value = [
+      "All",
+      ...Array.from(new Set(product.products.map((p) => p.category_name))).sort(
+        (a, b) => a.localeCompare(b, "th")
+      ),
+    ];
 
     categoryFilter.value = (route.query.category as string) || "All";
     brandFilter.value = (route.query.brand as string) || "All";
@@ -156,8 +213,11 @@ onMounted(async () => {
 
 const filteredProducts = computed(() => {
   return allProduct.value.filter((p) => {
-    const matchBrand = brandFilter.value === "All" || p.brand_name === brandFilter.value;
-    const matchCategory = categoryFilter.value === "All" || p.category_name === categoryFilter.value;
+    const matchBrand =
+      brandFilter.value === "All" || p.brand_name === brandFilter.value;
+    const matchCategory =
+      categoryFilter.value === "All" ||
+      p.category_name === categoryFilter.value;
     return matchBrand && matchCategory;
   });
 });
@@ -182,7 +242,8 @@ const clearFilters = () => {
 <style scoped>
 /* Floating Animation */
 @keyframes float {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateY(0px) translateX(0px);
   }
   50% {
@@ -191,7 +252,8 @@ const clearFilters = () => {
 }
 
 @keyframes float-delayed {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateY(0px) translateX(0px);
   }
   50% {
@@ -209,7 +271,8 @@ const clearFilters = () => {
 
 /* Pulse Slow Animation */
 @keyframes pulse-slow {
-  0%, 100% {
+  0%,
+  100% {
     opacity: 0.6;
     transform: scale(1);
   }
@@ -329,7 +392,8 @@ const clearFilters = () => {
 
 /* Bounce Slow Animation */
 @keyframes bounce-slow {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateY(0);
   }
   50% {
@@ -343,7 +407,8 @@ const clearFilters = () => {
 
 /* Wiggle Animation */
 @keyframes wiggle {
-  0%, 100% {
+  0%,
+  100% {
     transform: rotate(0deg);
   }
   25% {
